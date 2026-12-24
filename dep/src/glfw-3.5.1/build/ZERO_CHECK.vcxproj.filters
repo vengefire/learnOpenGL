@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\Steve\source\repos\vengefire\learnOpenGL\dep\src\glfw-3.5.1\build\CMakeFiles\168951a5c4008aa1d31bebe2d063653a\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{361E2527-8AA2-37F5-B405-E8048C513C6F}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

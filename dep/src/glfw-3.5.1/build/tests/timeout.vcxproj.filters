@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\Users\Steve\source\repos\vengefire\learnOpenGL\dep\src\glfw-3.5.1\tests\timeout.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="C:\Users\Steve\source\repos\vengefire\learnOpenGL\dep\src\glfw-3.5.1\deps\glad\gl.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\Steve\source\repos\vengefire\learnOpenGL\dep\src\glfw-3.5.1\tests\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{E5DEE183-496B-38A7-8321-B35867F6E281}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{C2135C5E-1972-3E3C-B818-93962CC46162}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
