@@ -14,7 +14,7 @@ namespace framework::property
     { a + b } -> std::same_as<TProperty>; // Requires that 'a + b' is a valid expression and returns a type convertible to T
   };
 
-  template  <class TProperty>
+  template <class TProperty>
   class TPropertyBase : public PropertyBase
   {
   public:

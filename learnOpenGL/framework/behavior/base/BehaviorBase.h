@@ -13,6 +13,6 @@ namespace framework::behavior::base
     BehaviorBase() = default;
     virtual ~BehaviorBase() = default;
     // Virtual methods to be overridden by derived classes for specific behaviors
-    virtual void executeBehavior(std::shared_ptr<BehaviorDataBase>& pData) = 0;
+    virtual void executeBehavior(std::shared_ptr<BehaviorDataBase> pData) = 0;
   };
 }

@@ -18,6 +18,7 @@ namespace openGL::entity
     typedef property::TEntityPropertyBase<glm::vec3> EntityProperty3Vec;
     typedef property::TEntityPropertyBase<glm::vec4> EntityProperty4Vec;
     typedef property::TEntityPropertyBase<int> EntityPropertyInt;
+    typedef property::TEntityPropertyBase<bool> EntityPropertyBool;
     
     typedef framework::property::TPropertyBase<std::string> PropertyString;
     typedef framework::property::TPropertyBase<float> PropertyFloat;

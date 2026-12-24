@@ -238,9 +238,9 @@ namespace openGL::camera
     glm::vec3 up_;
 
     //float camera_zoom_ = 45.0f;  // Default "zoom" level for the camera, aka field of view (FOV)
-    entity::property::TEntityPropertyBase<float> m_camera_speed = 0.05f;
-    entity::property::TEntityPropertyBase<bool> m_mouse_capture_rmb = false;
-    entity::property::TEntityPropertyBase<bool> m_mouse_capture_lmb = false;
+    EntityPropertyFloat m_camera_speed = 0.05f;
+    EntityPropertyBool m_mouse_capture_rmb = false;
+    EntityPropertyBool m_mouse_capture_lmb = false;
     EntityPropertyFloat m_camera_zoom = EntityPropertyFloat(45.0f, 1.0f, 70.0f);
     EntityProperty2Vec m_viewport_size = EntityProperty2Vec(glm::vec2(800.0f, 600.0f), glm::vec2(320.0f, 240.0f), glm::vec2(3840.0f, 2160.0f));
     std::shared_ptr<core::OpenGLCore> m_pCore;

@@ -42,19 +42,19 @@ namespace framework::property::behavior
 
     TPropertyBehaviorBase() = default;
     // Virtual methods to be overridden by derived classes for specific behaviors
-
-    void executeBehavior(const std::shared_ptr<tPropertyBehaviorData<TProperty>>& pData) override
+    void executeBehavior(std::shared_ptr<framework::behavior::base::BehaviorDataBase> pData) override
     {
-      switch (pData->type)
+      auto typed = std::static_pointer_cast<tPropertyBehaviorData<TProperty>>(pData);
+      switch (typed->type)
       {
       case ePropertyBehaviorTypeAdd:
-        applyAddBehavior(*pData->pValue);
+        applyAddBehavior(*typed->pValue);
         break;
       case ePropertyBehaviorTypeRemove:
-        applyRemoveBehavior(*pData->pValue);
+        applyRemoveBehavior(*typed->pValue);
         break;
       case ePropertyBehaviorTypeSet:
-        applySetBehavior(*pData->pValue);
+        applySetBehavior(*typed->pValue);
         break;
       // case ePropertyBehaviorTypeProduct:
       //   applyProductBehavior(*data.pValue);

@@ -13,7 +13,7 @@ namespace framework::events
 
     virtual void handle_event(std::shared_ptr<EventDataBase> pEventData)
     {
-      this->handle_event(std::reinterpret_pointer_cast<TEventData>(pEventData));
+      this->handle_event(std::static_pointer_cast<TEventData>(pEventData));
     }
   };
 }

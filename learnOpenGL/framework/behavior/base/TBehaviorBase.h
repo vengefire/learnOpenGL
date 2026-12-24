@@ -8,10 +8,9 @@ namespace framework::behavior::base
   class TBehaviorBase : public BehaviorBase
   {
   public:
-    virtual void executeBehavior(std::shared_ptr<BehaviorDataBase>& pData) override
+    virtual void executeBehavior(std::shared_ptr<BehaviorDataBase> pData) override
     {
-      this->executeBehavior(reinterpret_cast<std::shared_ptr<TBehaviorData>&>(pData));
+      this->executeBehavior(std::static_pointer_cast<TBehaviorData>(pData));
     }
-    virtual void executeBehavior(const std::shared_ptr<TBehaviorData>& pData) = 0;
   };
 }
