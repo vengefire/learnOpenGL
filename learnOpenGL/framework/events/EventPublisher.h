@@ -15,7 +15,7 @@ namespace framework::events
     auto add_event(std::shared_ptr<EventBase> event)
     {
       events_.emplace_back(std::move(event));
-      return events_.back().get();
+      return events_.back();
     }
 
     void emit_event(const type_info& eventType) const

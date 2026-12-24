@@ -9,7 +9,7 @@ namespace framework::property::behavior
   {
     ePropertyBehaviorTypeSet,
     ePropertyBehaviorTypeAdd,
-    ePropertyBehaviorTypeRemove,
+    ePropertyBehaviorTypeDeduct,
     // ePropertyBehaviorTypeProduct,
     // ePropertyBehaviorTypeDivision,
     ePropertyBehaviorTypeReset,
@@ -50,7 +50,7 @@ namespace framework::property::behavior
       case ePropertyBehaviorTypeAdd:
         applyAddBehavior(*typed->pValue);
         break;
-      case ePropertyBehaviorTypeRemove:
+      case ePropertyBehaviorTypeDeduct:
         applyRemoveBehavior(*typed->pValue);
         break;
       case ePropertyBehaviorTypeSet:

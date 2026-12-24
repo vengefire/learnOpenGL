@@ -53,7 +53,8 @@ namespace openGL::entity::property
     }
 
     TEntityPropertyBase(TEntityPropertyBase&& other) noexcept
-      : framework::property::TPropertyBase<TEntityProperty>(std::move(other))
+        : framework::property::TPropertyBase<TEntityProperty>(std::move(other)),
+        _pDefaultPropertyBehavior(std::make_shared<PropertyBehavior>(this->property_value_, this))
     {
     }
 

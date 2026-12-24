@@ -37,9 +37,19 @@ namespace openGL::entity
       };
     }
 
-    virtual void initialize_entity_properties()
+    EntityBase(int id, std::string name)
     {
+      _properties = {
+        { "Id", std::make_shared<EntityPropertyInt>(id) },
+        { "Name", std::make_shared<PropertyString>(name) },
+        { "Position", std::make_shared<EntityProperty3Vec>(glm::vec3(0.0f, 0.0f, 0.0f)) },
+        { "Orientation", std::make_shared<EntityProperty3Vec>(glm::vec3(0.0f, 0.0f, 0.0f)) },
+        { "Scale", std::make_shared<EntityProperty3Vec>(glm::vec3(1.0f, 1.0f, 1.0f)) }
+      };
     }
+
+    virtual void initialize_entity_properties()
+  	{};
 
     ~EntityBase() override = default;
 

@@ -21,7 +21,7 @@ int main()
     auto mouseInputEvent = pCore->get_mouse_input_event();
 
     // Setup the camera
-    auto camera = openGL::camera::CameraBase::Create(pCore, glm::vec3(0.0f), glm::vec3(0.0f, 0.0f, 0.04));
+    auto camera = openGL::camera::CameraBase::Create(0, "Main Camera", pCore, glm::vec3(0.0f), glm::vec3(0.0f, 0.0f, 0.04));
 
     // Default shader program for coloured vertices
     auto defaultColouredVertexShader = std::make_shared<openGL::shaders::ShaderProgram>("Default Coloured Shader");
