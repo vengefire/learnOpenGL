@@ -17,12 +17,13 @@ namespace openGL::camera
 	class CameraBase : public entity::EntityBase
 	{
 	protected:
-		CameraBase() : first_mouse_(true) {
+		CameraBase() : first_mouse_(true)
+		{
 		}
 
 	public:
 		CameraBase(int id, std::string name, const std::shared_ptr<core::OpenGLCore>& pCore, glm::vec3 position, glm::vec3 camera_target)
-			: first_mouse_(true), EntityBase(id, name), m_pCore(pCore)
+			: EntityBase(id, name), m_pCore(pCore), first_mouse_(true)
 		{
 			initialize_entity_properties();
 			set_position(position);
@@ -52,7 +53,7 @@ namespace openGL::camera
 					});
 
 				auto mouseEvent = m_pCore->get_mouse_input_event();
-				m_camera_zoom.AddEventBehavior<core::events::MouseInputEventData>(
+				CameraZoom->AddEventBehavior<core::events::MouseInputEventData>(
 					mouseEvent, [this](const core::events::MouseInputEventData& mouseInputEventData)
 					{
 						return handleInputEventForCameraZoom(
@@ -66,7 +67,7 @@ namespace openGL::camera
 							std::forward<decltype(mouseInputEventData)>(mouseInputEventData));
 					});
 
-				m_viewport_size.AddEventBehavior<core::events::ViewPortChangeEventData>(
+				ViewportSize->AddEventBehavior<core::events::ViewPortChangeEventData>(
 					m_pCore->get_event_by_type(typeid(core::events::ViewPortChangeEvent)),
 					[this](const core::events::ViewPortChangeEventData& viewPortChangeEventData)
 					{
@@ -175,7 +176,9 @@ namespace openGL::camera
 
 		//---------------------------------------------------------------
 
-		static std::shared_ptr<CameraBase> Create(int id, std::string name, const std::shared_ptr<core::OpenGLCore>& pCore, glm::vec3 position, glm::vec3 camera_target)
+		static std::shared_ptr<CameraBase> Create(int id, std::string name,
+		                                          const std::shared_ptr<core::OpenGLCore>& pCore, glm::vec3 position,
+		                                          glm::vec3 camera_target)
 		{
 			auto newCamera = std::make_shared<CameraBase>(id, name, pCore, position, camera_target);
 			return newCamera;
@@ -190,7 +193,7 @@ namespace openGL::camera
 
 		float near_plane_ = 0.1f;
 		float far_plane_ = 100.0f;
-		float get_aspect_ratio() { return m_viewport_size.PropertyValue.x / m_viewport_size.PropertyValue.y; }
+		float get_aspect_ratio() { return ViewportSize->PropertyValue.x / ViewportSize->PropertyValue.y; }
 
 		virtual glm::mat4 get_projection_matrix()
 		{
@@ -199,7 +202,7 @@ namespace openGL::camera
 
 		virtual glm::mat4 getProjectionMatrix(float aspect_ratio, float near_plane, float far_plane)
 		{
-			return glm::perspective(glm::radians(m_camera_zoom.PropertyValue), aspect_ratio, near_plane, far_plane);
+			return glm::perspective(glm::radians(CameraZoom->PropertyValue), aspect_ratio, near_plane, far_plane);
 			//return glm::ortho(-5.0f,5.0f,-5 / get_aspect_ratio(),5 / get_aspect_ratio(), -10.0f, 10.0f);
 		}
 
@@ -260,13 +263,16 @@ namespace openGL::camera
 		//float camera_zoom_ = 45.0f;  // Default "zoom" level for the camera, aka field of view (FOV)
 		EntityPropertyBool m_mouse_capture_rmb = false;
 		EntityPropertyBool m_mouse_capture_lmb = false;
-		EntityPropertyFloat m_camera_zoom = EntityPropertyFloat(45.0f, 1.0f, 70.0f);
-		EntityProperty2Vec m_viewport_size = EntityProperty2Vec(glm::vec2(800.0f, 600.0f), glm::vec2(320.0f, 240.0f), glm::vec2(3840.0f, 2160.0f));
 		std::shared_ptr<core::OpenGLCore> m_pCore;
 
 		void initialize_entity_properties() override
 		{
 			this->add_property<EntityPropertyFloat>("CameraSpeed", 0.05f);
+			this->add_property<EntityPropertyFloat>("CameraZoom", EntityPropertyFloat(45.0f, 1.0f, 70.0f));
+			this->add_property<EntityProperty2Vec>("ViewportSize",
+			                                       EntityProperty2Vec(glm::vec2(800.0f, 600.0f),
+			                                                          glm::vec2(320.0f, 240.0f),
+			                                                          glm::vec2(3840.0f, 2160.0f)));
 		}
 
 		float yaw_sensitivity_ = 0.1f;
@@ -279,7 +285,7 @@ namespace openGL::camera
 		bool first_mouse_ = true;
 		// Properties
 	public:
-		[[nodiscard]] std::shared_ptr <EntityPropertyFloat> camera_speed() const
+		[[nodiscard]] std::shared_ptr<EntityPropertyFloat> camera_speed() const
 		{
 			return std::static_pointer_cast<EntityPropertyFloat>(_properties.at("CameraSpeed"));
 		}
@@ -289,6 +295,32 @@ namespace openGL::camera
 			*camera_speed() = speed;
 		}
 
-		__declspec(property(get = camera_speed, put = set_camera_speed)) std::shared_ptr<EntityPropertyFloat> CameraSpeed;
+		__declspec(property(get = camera_speed, put = set_camera_speed)) std::shared_ptr<EntityPropertyFloat>
+		CameraSpeed;
+
+		[[nodiscard]] std::shared_ptr<EntityPropertyFloat> camera_zoom() const
+		{
+			return std::static_pointer_cast<EntityPropertyFloat>(_properties.at("CameraZoom"));
+		}
+
+		void set_camera_zoom(const float& zoom)
+		{
+			*camera_zoom() = zoom;
+		}
+
+		__declspec(property(get = camera_zoom, put = set_camera_zoom)) std::shared_ptr<EntityPropertyFloat> CameraZoom;
+
+		[[nodiscard]] std::shared_ptr<EntityProperty2Vec> viewport_size() const
+		{
+			return std::static_pointer_cast<EntityProperty2Vec>(_properties.at("ViewportSize"));
+		}
+
+		void set_viewport_size(const glm::vec2& size)
+		{
+			*viewport_size() = size;
+		}
+
+		__declspec(property(get = viewport_size, put = set_viewport_size)) std::shared_ptr<EntityProperty2Vec>
+		ViewportSize;
 	};
 }
