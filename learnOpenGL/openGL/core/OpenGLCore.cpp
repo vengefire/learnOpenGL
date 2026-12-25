@@ -53,7 +53,7 @@ namespace openGL::core
 	void OpenGLCore::set_viewport_and_framebuffer_callback(int width, int height)
 	{
 		glViewport(0, 0, width, height);
-		auto viewPortChangedEvent = add_event(std::make_unique<events::ViewPortChangeEvent>());
+		auto viewPortChangedEvent = add_event(std::make_shared<events::ViewPortChangeEvent>());
 		glfwSetFramebufferSizeCallback(
 			pWindow_.get(),
 			[](GLFWwindow* window, int width, int height)
@@ -61,7 +61,7 @@ namespace openGL::core
 				auto pThisCore = static_cast<OpenGLCore*>(glfwGetWindowUserPointer(window));
 				if (pThisCore)
 				{
-					if (auto viewPortChangedEvent = pThisCore->get_event_by_type(typeid(events::ViewPortChangeEvent)))
+					if (auto viewPortChangedEvent = pThisCore->get_event<events::ViewPortChangeEvent>())
 					{
 						viewPortChangedEvent->emit_event(
 							std::make_shared<events::ViewPortChangeEventData>(window, width, height));
@@ -75,7 +75,7 @@ namespace openGL::core
 
 	void OpenGLCore::ConfigureMouseEvents()
 	{
-		auto mouseInputEvent = add_event(std::make_unique<events::MouseInputEvent>());
+		add_event(std::make_shared<events::MouseInputEvent>());
 
 		glfwSetCursorPosCallback(pWindow_.get(), [](GLFWwindow* window, double xpos, double ypos)
 		{
@@ -121,13 +121,13 @@ namespace openGL::core
 
 	void OpenGLCore::ConfigureInputEvents()
 	{
-		auto inputEvent = add_event(std::make_unique<events::ProcessInputEvent>(pWindow_.get(), 0.0f));
+		auto inputEvent = add_event(std::make_shared<events::ProcessInputEvent>(pWindow_.get(), 0.0f));
 		inputEvent->register_subscriber(std::static_pointer_cast<TEventSubscriberBase<events::ProcessInputEventData>>(shared_from_this()));
 	}
 
 	void OpenGLCore::ConfigureFrameRenderEvents()
 	{
-		add_event(std::make_unique<events::FrameRenderEvent>());
+		add_event(std::make_shared<events::FrameRenderEvent>());
 	}
 
 	void OpenGLCore::create_glfw_window(int width, int height, const char* title)
@@ -165,8 +165,9 @@ namespace openGL::core
 			double deltaTime = currentFrame - lastFrame;
 			lastFrame = currentFrame;
 
-			emit_event(typeid(events::ProcessInputEvent));
-			emit_event(typeid(events::FrameRenderEvent),std::make_shared<events::FrameRenderEventData>(deltaTime, lastFrame));
+			emit_event<events::ProcessInputEvent>();
+			emit_event<events::FrameRenderEvent>(
+				std::make_shared<events::FrameRenderEventData>(deltaTime, lastFrame));
 
 			glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
 			//glClearColor(0.0f, 0.0f, 0.0f, 1.0f);

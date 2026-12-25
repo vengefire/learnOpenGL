@@ -1,5 +1,8 @@
 #pragma once
+#include <stdexcept>
+
 #include "EventBase.hpp"
+#include "TEventSubscriberBase.h"
 
 namespace framework::events
 {
@@ -7,6 +10,7 @@ namespace framework::events
   class TEventBase : public framework::events::EventBase
   {
   public:
+    using event_data_type = TEventData;
     TEventBase(std::string event_name)
       : framework::events::EventBase(std::move(event_name)) {}
 
@@ -29,8 +33,12 @@ namespace framework::events
 
     void emit_event(std::shared_ptr<EventDataBase> pEventData) override
     {
-      pEvent_data_ = pEventData;
-      this->emit_event(get_typed_event_data());
+      auto typedEventData = std::dynamic_pointer_cast<TEventData>(pEventData);
+      if (pEventData && !typedEventData)
+      {
+        throw std::invalid_argument("Event payload type does not match event type");
+      }
+      emit_event(std::move(typedEventData));
     }
 
     void emit_event() override
@@ -46,7 +54,7 @@ namespace framework::events
 
     void register_subscriber(std::shared_ptr<TEventSubscriberBase<TEventData>> subscriber)
     {
-        EventBase::register_subscriber(subscriber);
+      EventBase::register_subscriber(std::move(subscriber));
     }
 
   protected:

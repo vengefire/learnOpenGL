@@ -2,7 +2,7 @@
 
 #include "../../learnOpenGL/framework/property/TPropertyBase.h"
 #include "../../learnOpenGL/framework/property/TPropertyBehaviorBase.h"
-#include "../../learnOpenGL/framework/events/EventBase.hpp"
+#include "../../learnOpenGL/framework/events/TEventBase.h"
 #include "../../learnOpenGL/framework/behavior/event/base/EventBehaviorBase.h"
 #include "../../learnOpenGL/framework/behavior/event/base/TEventBehaviorBase.h"
 
@@ -15,7 +15,6 @@ namespace openGL::entity::property
   public:
     using Property = framework::property::TPropertyBase<TEntityProperty>;
     using PropertyBehavior = framework::property::behavior::TPropertyBehaviorBase<Property>;
-    using Event = framework::events::EventBase;
     using EventBehaviorBase = framework::behavior::event::base::EventBehaviorBase;
 
     TEntityPropertyBase() : Property()
@@ -74,15 +73,24 @@ namespace openGL::entity::property
       return *this;
     }
 
-    template <class TEventDataType>
-    void AddEventBehavior(std::shared_ptr<Event> pEvent,
-                          const std::function<framework::property::behavior::tPropertyBehaviorData<Property>(const TEventDataType&)>& event_data_transform_handler)
+    template <class TEvent>
+    void AddEventBehavior(
+      std::shared_ptr<TEvent> pEvent,
+      const std::function<framework::property::behavior::tPropertyBehaviorData<Property>(
+        const typename TEvent::event_data_type&)>& event_data_transform_handler)
     {
-      _event_behaviors_.emplace_back(
+      if (!pEvent)
+      {
+        throw std::invalid_argument("Cannot register behavior for a null event");
+      }
+
+      auto eventBehavior =
         std::make_shared<framework::behavior::event::base::TEventBehaviorBase<
-          TEventDataType, framework::property::behavior::tPropertyBehaviorData<Property>>>(
-          _pDefaultPropertyBehavior, event_data_transform_handler));
-      pEvent->register_subscriber(_event_behaviors_.back());
+          typename TEvent::event_data_type, framework::property::behavior::tPropertyBehaviorData<Property>>>(
+          _pDefaultPropertyBehavior, event_data_transform_handler);
+      _event_behaviors_.emplace_back(eventBehavior);
+      pEvent->register_subscriber(std::static_pointer_cast<
+        framework::events::TEventSubscriberBase<typename TEvent::event_data_type>>(eventBehavior));
     }
 
   protected:

@@ -37,7 +37,7 @@ namespace openGL::camera
 			if (m_pCore)
 			{
 				auto renderEvent = m_pCore->get_render_event();
-				CameraSpeed->AddEventBehavior<core::events::FrameRenderEventData>(
+				CameraSpeed->AddEventBehavior(
 					renderEvent, [this](const core::events::FrameRenderEventData& frameRenderEventData)
 					{
 						return handleRenderEventForCameraSpeedProperty(
@@ -45,7 +45,7 @@ namespace openGL::camera
 					});
 
 				auto inputEvent = m_pCore->get_process_input_event();
-				Position->AddEventBehavior<core::events::ProcessInputEventData>(
+				Position->AddEventBehavior(
 					inputEvent, [this](const core::events::ProcessInputEventData& processInputEventData)
 					{
 						return handleInputEventForPositionProperty(
@@ -53,22 +53,22 @@ namespace openGL::camera
 					});
 
 				auto mouseEvent = m_pCore->get_mouse_input_event();
-				CameraZoom->AddEventBehavior<core::events::MouseInputEventData>(
+				CameraZoom->AddEventBehavior(
 					mouseEvent, [this](const core::events::MouseInputEventData& mouseInputEventData)
 					{
 						return handleInputEventForCameraZoom(
 							std::forward<decltype(mouseInputEventData)>(mouseInputEventData));
 					});
 
-				Orientation->AddEventBehavior<core::events::MouseInputEventData>(
+				Orientation->AddEventBehavior(
 					mouseEvent, [this](const core::events::MouseInputEventData& mouseInputEventData)
 					{
 						return handleInputEventForOrientationProperty(
 							std::forward<decltype(mouseInputEventData)>(mouseInputEventData));
 					});
 
-				ViewportSize->AddEventBehavior<core::events::ViewPortChangeEventData>(
-					m_pCore->get_event_by_type(typeid(core::events::ViewPortChangeEvent)),
+				ViewportSize->AddEventBehavior(
+					m_pCore->get_event<core::events::ViewPortChangeEvent>(),
 					[this](const core::events::ViewPortChangeEventData& viewPortChangeEventData)
 					{
 						return handleFrameBufferSetEventForViewportSize(

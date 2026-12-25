@@ -38,12 +38,13 @@ namespace framework::events
     }
 
     virtual void emit_event(std::shared_ptr<EventDataBase> pEvent_data) = 0;
+
+  protected:
     virtual void register_subscriber(std::shared_ptr<EventSubscriberBase> subscriber)
     {
         subscribers_.emplace_back(std::move(subscriber));
     }
 
-  protected:
     std::string event_name_;
     std::shared_ptr<EventDataBase> pEvent_data_;
     std::vector<std::weak_ptr<EventSubscriberBase>> subscribers_;

@@ -28,22 +28,19 @@ namespace openGL::core
 
 		std::shared_ptr<events::ProcessInputEvent> get_process_input_event() const
 		{
-			return std::dynamic_pointer_cast<events::ProcessInputEvent>(
-				get_event_by_type(typeid(events::ProcessInputEvent)));
+			return get_event<events::ProcessInputEvent>();
 		}
 
 		void handle_event(std::shared_ptr<events::ProcessInputEventData> pEventData) override;
 
 		std::shared_ptr<events::FrameRenderEvent> get_render_event()
 		{
-			return std::dynamic_pointer_cast<events::FrameRenderEvent>(
-				get_event_by_type(typeid(events::FrameRenderEvent)));
+			return get_event<events::FrameRenderEvent>();
 		}
 
 		std::shared_ptr<events::MouseInputEvent> get_mouse_input_event()
 		{
-			return std::dynamic_pointer_cast<events::MouseInputEvent>(
-				get_event_by_type(typeid(events::MouseInputEvent)));
+			return get_event<events::MouseInputEvent>();
 		}
 
 		OpenGLCore(int majorVersion, int minorVersion);

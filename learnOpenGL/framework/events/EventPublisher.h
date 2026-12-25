@@ -1,8 +1,11 @@
 #pragma once
-#include <vector>
+#include <format>
+#include <iostream>
+#include <stdexcept>
+#include <typeindex>
+#include <unordered_map>
 
-#include "EventBase.hpp"
-#include "TEventSubscriberBase.h"
+#include "TEventBase.h"
 
 namespace framework::events
 {
@@ -12,41 +15,62 @@ namespace framework::events
     EventPublisher() = default;
     virtual ~EventPublisher() = default;
 
-    auto add_event(std::shared_ptr<EventBase> event)
+    template <typename TEvent>
+    std::shared_ptr<TEvent> add_event(std::shared_ptr<TEvent> event)
     {
-      events_.emplace_back(std::move(event));
-      return events_.back();
+      if (!event)
+      {
+        throw std::invalid_argument("Cannot add a null event");
+      }
+
+      auto existingEvent = events_.try_emplace(std::type_index(typeid(*event)), event).first;
+      return std::dynamic_pointer_cast<TEvent>(existingEvent->second);
     }
 
-    void emit_event(const type_info& eventType) const
+    template <typename TEvent>
+    std::shared_ptr<TEvent> get_event() const
     {
-      if (auto event = get_event_by_type(eventType))
+      auto event = events_.find(std::type_index(typeid(TEvent)));
+      if (event != events_.end())
+      {
+        return std::dynamic_pointer_cast<TEvent>(event->second);
+      }
+      return nullptr;
+    }
+
+    template <typename TEvent>
+    void emit_event() const
+    {
+      if (auto event = get_event<TEvent>())
       {
         event->emit_event();
       }
       else
       {
-        std::cout << std::format("Event type {} not found\n", eventType.name());
+        std::cout << std::format("Event type {} not found\n", typeid(TEvent).name());
       }
     }
 
-    template <typename TEventDataType> void emit_event(const type_info& eventType, std::shared_ptr<TEventDataType> pEventData) const
+    template <typename TEvent>
+    void emit_event(std::shared_ptr<typename TEvent::event_data_type> pEventData) const
     {
-      if (auto event = get_event_by_type(eventType))
+      if (auto event = get_event<TEvent>())
       {
-        event->emit_event(pEventData);
+        event->emit_event(std::move(pEventData));
       }
       else
       {
-        std::cout << std::format("Event type {} not found\n", eventType.name());
+        std::cout << std::format("Event type {} not found\n", typeid(TEvent).name());
       }
     }
 
-    template <typename TEventDataType> void register_subscriber(std::shared_ptr<TEventSubscriberBase<TEventDataType>> subscriber, const type_info& eventType)
+    template <typename TEvent>
+    void register_subscriber(
+      std::shared_ptr<TEventSubscriberBase<typename TEvent::event_data_type>> subscriber)
     {
-      if (auto event = get_event_by_type(eventType))
+      if (auto event = get_event<TEvent>())
       {
-        event->register_subscriber(subscriber);
+        event->register_subscriber(std::move(subscriber));
       }
       else
       {
@@ -54,31 +78,19 @@ namespace framework::events
       }
     }
 
-    std::shared_ptr<EventBase> get_event_by_type(const type_info& eventType) const
-    {
-      for (const auto& event : events_)
-      {
-        if (event && typeid(*event) == eventType)
-        {
-          return event;
-        }
-      }
-      return nullptr;
-    }
-
     void publish_events()
     {
       for (const auto& event : events_)
       {
-        if (event)
+        if (event.second)
         {
-          event->emit_event();
+          event.second->emit_event();
         }
       }
       events_.clear();
     }
   protected:
-    std::vector<std::shared_ptr<EventBase>> events_;
+    std::unordered_map<std::type_index, std::shared_ptr<EventBase>> events_;
   private:
   };
 

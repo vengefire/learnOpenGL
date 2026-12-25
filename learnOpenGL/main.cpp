@@ -135,9 +135,9 @@ int main()
         shader->set_int("specularFocus", 32);
       };
 
-    cube_model->Orientation->AddEventBehavior<openGL::core::events::FrameRenderEventData>(
-      std::shared_ptr<framework::events::EventBase>(renderEvent),
-      [](openGL::core::events::FrameRenderEventData pEventData)
+    cube_model->Orientation->AddEventBehavior(
+      renderEvent,
+      [](const openGL::core::events::FrameRenderEventData& pEventData)
       {
         return framework::property::behavior::tPropertyBehaviorData<framework::property::TPropertyBase<glm::vec3>>(
           openGL::entity::property::TEntityPropertyBase<glm::vec3>(glm::vec3(0.1f, 0.1f, 0.1f)), framework::property::behavior::ePropertyBehaviorTypeAdd);});
