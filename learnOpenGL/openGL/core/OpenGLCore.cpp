@@ -70,8 +70,7 @@ namespace openGL::core
 			}
 		);
 		glfwSetWindowUserPointer(pWindow_.get(), this);
-		viewPortChangedEvent->register_subscriber(
-			static_cast<TEventSubscriberBase<events::ViewPortChangeEventData>*>(this));
+		viewPortChangedEvent->register_subscriber(std::static_pointer_cast<TEventSubscriberBase<events::ViewPortChangeEventData>>(shared_from_this()));
 	}
 
 	void OpenGLCore::ConfigureMouseEvents()
@@ -123,7 +122,7 @@ namespace openGL::core
 	void OpenGLCore::ConfigureInputEvents()
 	{
 		auto inputEvent = add_event(std::make_unique<events::ProcessInputEvent>(pWindow_.get(), 0.0f));
-		inputEvent->register_subscriber(static_cast<TEventSubscriberBase<events::ProcessInputEventData>*>(this));
+		inputEvent->register_subscriber(std::static_pointer_cast<TEventSubscriberBase<events::ProcessInputEventData>>(shared_from_this()));
 	}
 
 	void OpenGLCore::ConfigureFrameRenderEvents()

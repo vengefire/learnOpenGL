@@ -25,7 +25,7 @@ namespace openGL::camera
 		CameraBase(int id, std::string name, const std::shared_ptr<core::OpenGLCore>& pCore, glm::vec3 position, glm::vec3 camera_target)
 			: EntityBase(id, name), m_pCore(pCore), first_mouse_(true)
 		{
-			initialize_entity_properties();
+			CameraBase::initialize_entity_properties();
 			set_position(position);
 			// Initialize the front vector to point in the negative z direction
 			front_ = glm::normalize(Position->PropertyValue - camera_target);

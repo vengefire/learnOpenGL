@@ -16,7 +16,7 @@ namespace openGL::entity::property
     using Property = framework::property::TPropertyBase<TEntityProperty>;
     using PropertyBehavior = framework::property::behavior::TPropertyBehaviorBase<Property>;
     using Event = framework::events::EventBase;
-    using EventBehavior = framework::behavior::event::base::EventBehaviorBase;
+    using EventBehaviorBase = framework::behavior::event::base::EventBehaviorBase;
 
     TEntityPropertyBase() : Property()
     {
@@ -76,18 +76,17 @@ namespace openGL::entity::property
 
     template <class TEventDataType>
     void AddEventBehavior(std::shared_ptr<Event> pEvent,
-                          const std::function<framework::property::behavior::tPropertyBehaviorData<Property>(
-                            const TEventDataType&)>& event_data_transform_handler)
+                          const std::function<framework::property::behavior::tPropertyBehaviorData<Property>(const TEventDataType&)>& event_data_transform_handler)
     {
       _event_behaviors_.emplace_back(
         std::make_shared<framework::behavior::event::base::TEventBehaviorBase<
           TEventDataType, framework::property::behavior::tPropertyBehaviorData<Property>>>(
           _pDefaultPropertyBehavior, event_data_transform_handler));
-      pEvent->register_subscriber(_event_behaviors_.back().get());
+      pEvent->register_subscriber(_event_behaviors_.back());
     }
 
   protected:
     std::shared_ptr<PropertyBehavior> _pDefaultPropertyBehavior;
-    std::vector<std::shared_ptr<EventBehavior>> _event_behaviors_;
+    std::vector<std::shared_ptr<EventBehaviorBase>> _event_behaviors_;
   };
 }

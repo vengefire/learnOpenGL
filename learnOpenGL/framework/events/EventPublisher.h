@@ -42,7 +42,7 @@ namespace framework::events
       }
     }
 
-    template <typename TEventDataType> void register_subscriber(TEventSubscriberBase<TEventDataType>* subscriber, const type_info& eventType)
+    template <typename TEventDataType> void register_subscriber(std::shared_ptr<TEventSubscriberBase<TEventDataType>> subscriber, const type_info& eventType)
     {
       if (auto event = get_event_by_type(eventType))
       {

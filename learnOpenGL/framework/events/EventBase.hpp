@@ -29,22 +29,23 @@ namespace framework::events
     {
       for (const auto& subscriber : subscribers_)
       {
-        subscriber->handle_event(get_event_data());
+        auto locked_subscriber = subscriber.lock();
+        if (locked_subscriber)
+        {
+          locked_subscriber->handle_event(get_event_data());
+        }
       }
     }
 
     virtual void emit_event(std::shared_ptr<EventDataBase> pEvent_data) = 0;
-    virtual void register_subscriber(EventSubscriberBase* subscriber)
+    virtual void register_subscriber(std::shared_ptr<EventSubscriberBase> subscriber)
     {
-      if (subscriber)
-      {
         subscribers_.emplace_back(std::move(subscriber));
-      }
     }
 
   protected:
     std::string event_name_;
     std::shared_ptr<EventDataBase> pEvent_data_;
-    std::vector<EventSubscriberBase*> subscribers_;
+    std::vector<std::weak_ptr<EventSubscriberBase>> subscribers_;
   };
 }

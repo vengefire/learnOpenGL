@@ -43,6 +43,12 @@ namespace framework::events
       pEvent_data_ = std::move(pEvent_data);
       EventBase::emit_event();
     }
+
+    void register_subscriber(std::shared_ptr<TEventSubscriberBase<TEventData>> subscriber)
+    {
+        EventBase::register_subscriber(subscriber);
+    }
+
   protected:
   };
 }

@@ -19,7 +19,8 @@ namespace openGL::core
 	class OpenGLCore
 		: public framework::events::EventPublisher,
 		  public framework::events::TEventSubscriberBase<events::ProcessInputEventData>,
-		  public framework::events::TEventSubscriberBase<events::ViewPortChangeEventData>
+		  public framework::events::TEventSubscriberBase<events::ViewPortChangeEventData>,
+	      public std::enable_shared_from_this<OpenGLCore>
 	{
 	public:
 		void handle_event(std::shared_ptr<events::ViewPortChangeEventData> pEventData) override;
