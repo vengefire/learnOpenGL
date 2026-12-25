@@ -104,4 +104,39 @@ namespace framework::property::behavior
     TProperty _default_value; // Default value for the orientation property
     TProperty* _pProperty;
   };
+
+  template <class T>
+  auto add(T value)
+  {
+      return tPropertyBehaviorData<TPropertyBase<T>>(
+          TPropertyBase<T>(std::move(value)), ePropertyBehaviorTypeAdd);
+  }
+
+  template <class T>
+  auto deduct(T value)
+  {
+      return tPropertyBehaviorData<TPropertyBase<T>>(
+          TPropertyBase<T>(std::move(value)), ePropertyBehaviorTypeDeduct);
+  }
+
+  template <class T>
+  auto set(T value)
+  {
+      return tPropertyBehaviorData<TPropertyBase<T>>(
+          TPropertyBase<T>(std::move(value)), ePropertyBehaviorTypeSet);
+  }
+
+  template <class T>
+  auto reset(T value)
+  {
+      return tPropertyBehaviorData<TPropertyBase<T>>(
+          TPropertyBase<T>(std::move(value)), ePropertyBehaviorTypeReset);
+  }
+
+  template <class T>
+  auto ignore(T value)
+  {
+      return tPropertyBehaviorData<TPropertyBase<T>>(
+          TPropertyBase<T>(std::move(value)), ePropertyBehaviorTypeIgnore);
+  }
 }

@@ -9,6 +9,8 @@
 #include "openGL/model/ModelBase.h"
 #include "openGL/primitives/PrimitiveFactory.h"
 
+namespace behavior = framework::property::behavior;
+
 int main()
 {
   try
@@ -137,10 +139,8 @@ int main()
 
     cube_model->Orientation->AddEventBehavior(
       renderEvent,
-      [](const openGL::core::events::FrameRenderEventData& pEventData)
-      {
-        return framework::property::behavior::tPropertyBehaviorData<framework::property::TPropertyBase<glm::vec3>>(
-          openGL::entity::property::TEntityPropertyBase<glm::vec3>(glm::vec3(0.1f, 0.1f, 0.1f)), framework::property::behavior::ePropertyBehaviorTypeAdd);});
+      [](const auto&) { return behavior::add(glm::vec3(0.1f));}
+      );
 
     pCore->enable_depth_testing();
     //pCore->toggleWireFrameMode();
