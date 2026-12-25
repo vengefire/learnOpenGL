@@ -2,7 +2,7 @@
 
 #include "BehaviorBase.h"
 
-namespace framework::behavior::base
+namespace framework
 {
   template <class TBehaviorData>
   class TBehaviorBase : public BehaviorBase

@@ -4,7 +4,7 @@
 
 #include "PropertyBase.h"
 
-namespace framework::property
+namespace framework
 {
 	class PropertyHostBase
 	{

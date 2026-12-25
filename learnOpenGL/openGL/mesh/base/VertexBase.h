@@ -9,12 +9,12 @@
 #include "../../entity/property/EntityPropertyPosition.h"
 #include "property/VertexBasePropertyTexelCoordinates.h"
 
-namespace openGL::mesh::base
+namespace openGL
 {
   class VertexBase
   {
   public:
-    VertexBase(const entity::property::EntityPropertyPosition& position)
+    VertexBase(const EntityPropertyPosition& position)
       : position_(position)
     {
     }
@@ -37,83 +37,82 @@ namespace openGL::mesh::base
     {
     }
 
-    VertexBase(const entity::property::EntityPropertyPosition& position,
-      const entity::property::EntityPropertyColor& color)
+    VertexBase(const EntityPropertyPosition& position,
+      const EntityPropertyColor& color)
       : position_(position),
         color_(color)
     {
     }
 
-    VertexBase(const entity::property::EntityPropertyPosition& position,
-      const entity::property::EntityPropertyColor& color,
-      const property::VertexBasePropertyTexelCoordinates& texture_coordinates)
+    VertexBase(const EntityPropertyPosition& position,
+      const EntityPropertyColor& color,
+      const VertexBasePropertyTexelCoordinates& texture_coordinates)
       : position_(position),
         color_(color),
         texture_coordinates_(texture_coordinates)
     {
     }
 
-    VertexBase(const entity::property::EntityPropertyPosition& position,
-      const property::VertexBasePropertyTexelCoordinates& texture_coordinates)
+    VertexBase(const EntityPropertyPosition& position,
+      const VertexBasePropertyTexelCoordinates& texture_coordinates)
       : position_(position),
         texture_coordinates_(texture_coordinates)
     {
     }
 
   protected:
-    entity::property::EntityPropertyPosition position_;
-    entity::property::EntityPropertyNormal normal_;
-    entity::property::EntityPropertyColor color_;
-    property::VertexBasePropertyTexelCoordinates texture_coordinates_;
+    EntityPropertyPosition position_;
+    EntityPropertyNormal normal_;
+    EntityPropertyColor color_;
+    VertexBasePropertyTexelCoordinates texture_coordinates_;
 
   public:
-    [[nodiscard]] entity::property::EntityPropertyPosition get_position() const
+    [[nodiscard]] EntityPropertyPosition get_position() const
     {
       return position_;
     }
 
-    void set_position(const entity::property::EntityPropertyPosition& position)
+    void set_position(const EntityPropertyPosition& position)
     {
       position_ = position;
     }
 
-    __declspec(property(get = get_position, put = set_position)) entity::property::EntityPropertyPosition Position;
+    __declspec(property(get = get_position, put = set_position)) EntityPropertyPosition Position;
 
-    [[nodiscard]] entity::property::EntityPropertyNormal get_normal() const
+    [[nodiscard]] EntityPropertyNormal get_normal() const
     {
       return normal_;
     }
 
-    void set_normal(const entity::property::EntityPropertyNormal& normal)
+    void set_normal(const EntityPropertyNormal& normal)
     {
       normal_ = normal;
     }
 
-    __declspec(property(get = get_normal, put = set_normal)) entity::property::EntityPropertyNormal Normal;
+    __declspec(property(get = get_normal, put = set_normal)) EntityPropertyNormal Normal;
 
-    [[nodiscard]] entity::property::EntityPropertyColor get_color() const
+    [[nodiscard]] EntityPropertyColor get_color() const
     {
       return color_;
     }
 
-    void set_color(const entity::property::EntityPropertyColor& color)
+    void set_color(const EntityPropertyColor& color)
     {
       color_ = color;
     }
 
-    __declspec(property(get = get_color, put = set_color)) entity::property::EntityPropertyColor Color;
+    __declspec(property(get = get_color, put = set_color)) EntityPropertyColor Color;
 
-    [[nodiscard]] property::VertexBasePropertyTexelCoordinates get_texture_coordinates() const
+    [[nodiscard]] VertexBasePropertyTexelCoordinates get_texture_coordinates() const
     {
       return texture_coordinates_;
     }
 
-    void set_texture_coordinates(const property::VertexBasePropertyTexelCoordinates& texture_coordinates)
+    void set_texture_coordinates(const VertexBasePropertyTexelCoordinates& texture_coordinates)
     {
       texture_coordinates_ = texture_coordinates;
     }
 
-    __declspec(property(get = get_texture_coordinates, put = set_texture_coordinates)) property::
-    VertexBasePropertyTexelCoordinates TextureCoordinates;
+    __declspec(property(get = get_texture_coordinates, put = set_texture_coordinates)) VertexBasePropertyTexelCoordinates TextureCoordinates;
   };
 }

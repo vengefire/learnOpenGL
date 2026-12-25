@@ -1,13 +1,13 @@
 #pragma once
 #include "TypedPrimitiveBase.h"
 
-namespace openGL::primitives
+namespace openGL
 {
   class PlanePrimitive : public SegmentedTypedPrimitiveBase<PlanePrimitive>
   {
   public:
-    PlanePrimitive(const entity::property::EntityPropertyDimensions& dimensions,
-      const entity::property::EntityPropertyDimensions& segments)
+    PlanePrimitive(const EntityPropertyDimensions& dimensions,
+      const EntityPropertyDimensions& segments)
       : SegmentedTypedPrimitiveBase<PlanePrimitive>(dimensions, segments)
     {
     }
@@ -25,7 +25,7 @@ namespace openGL::primitives
       return planePrimitive;
     }
 
-    mesh::MeshBase generate_primitive_mesh() override
+    MeshBase generate_primitive_mesh() override
     {
       _vertices.clear();
       _indices.clear();

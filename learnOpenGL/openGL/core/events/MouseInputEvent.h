@@ -1,9 +1,9 @@
 #pragma once
 #include "../../../framework/events/TEventBase.h"
 
-namespace openGL::core::events
+namespace openGL
 {
-  class MouseInputEventData : public framework::events::EventDataBase
+  class MouseInputEventData : public framework::EventDataBase
   {
   public:
     MouseInputEventData(double xpos, double ypos, double xoffset, double yoffset, int button, int action)
@@ -20,7 +20,7 @@ namespace openGL::core::events
   };
 
   class MouseInputEvent :
-    public framework::events::TEventBase<MouseInputEventData>
+    public framework::TEventBase<MouseInputEventData>
   {
   public:
     MouseInputEvent() : TEventBase<MouseInputEventData>("Mouse Input Event") {}

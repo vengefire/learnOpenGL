@@ -4,31 +4,31 @@
 #include "EventBase.hpp"
 #include "TEventSubscriberBase.h"
 
-namespace framework::events
+namespace framework
 {
   template <typename TEventData>
-  class TEventBase : public framework::events::EventBase
+  class TEventBase : public framework::EventBase
   {
   public:
     using event_data_type = TEventData;
     TEventBase(std::string event_name)
-      : framework::events::EventBase(std::move(event_name)) {}
+      : framework::EventBase(std::move(event_name)) {}
 
     TEventBase(std::string event_name, std::unique_ptr<TEventData> pEvent_data)
-      : framework::events::EventBase(std::move(event_name), std::move(pEvent_data)) {}
+      : framework::EventBase(std::move(event_name), std::move(pEvent_data)) {}
 
     ~TEventBase() override = default;
 
     std::shared_ptr<EventDataBase> get_event_data() const override
     {
       // Downcast the base pointer to the derived type if needed
-      return framework::events::EventBase::get_event_data();
+      return framework::EventBase::get_event_data();
     }
 
     // Optionally, provide a type-safe getter for TEventData
     std::shared_ptr<TEventData> get_typed_event_data() const
     {
-      return std::dynamic_pointer_cast<TEventData>(framework::events::EventBase::get_event_data());
+      return std::dynamic_pointer_cast<TEventData>(framework::EventBase::get_event_data());
     }
 
     void emit_event(std::shared_ptr<EventDataBase> pEventData) override

@@ -8,22 +8,22 @@
 #include "../../framework/property/TPropertyHostBase.h"
 #include "../entity/property/TEntityPropertyBase.h"
 
-namespace openGL::entity
+namespace openGL
 {
-  class EntityBase : public framework::property::TPropertyHostBase<EntityBase>
+  class EntityBase : public framework::TPropertyHostBase<EntityBase>
   {
   public:
-    typedef property::TEntityPropertyBase<float> EntityPropertyFloat;
-    typedef property::TEntityPropertyBase<glm::vec2> EntityProperty2Vec;
-    typedef property::TEntityPropertyBase<glm::vec3> EntityProperty3Vec;
-    typedef property::TEntityPropertyBase<glm::vec4> EntityProperty4Vec;
-    typedef property::TEntityPropertyBase<int> EntityPropertyInt;
-    typedef property::TEntityPropertyBase<bool> EntityPropertyBool;
+    typedef TEntityPropertyBase<float> EntityPropertyFloat;
+    typedef TEntityPropertyBase<glm::vec2> EntityProperty2Vec;
+    typedef TEntityPropertyBase<glm::vec3> EntityProperty3Vec;
+    typedef TEntityPropertyBase<glm::vec4> EntityProperty4Vec;
+    typedef TEntityPropertyBase<int> EntityPropertyInt;
+    typedef TEntityPropertyBase<bool> EntityPropertyBool;
     
-    typedef framework::property::TPropertyBase<std::string> PropertyString;
-    typedef framework::property::TPropertyBase<float> PropertyFloat;
-    typedef framework::property::TPropertyBase<glm::vec3> Property3Vec;
-    typedef framework::property::TPropertyBase<glm::vec4> Property4Vec;
+    typedef framework::TPropertyBase<std::string> PropertyString;
+    typedef framework::TPropertyBase<float> PropertyFloat;
+    typedef framework::TPropertyBase<glm::vec3> Property3Vec;
+    typedef framework::TPropertyBase<glm::vec4> Property4Vec;
 
   protected:
     EntityBase()

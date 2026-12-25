@@ -1,7 +1,7 @@
 #pragma once
 #include "EventSubscriberBase.h"
 
-namespace framework::events
+namespace framework
 {
 	template <class TEventData>
 	class TEventSubscriberBase : public EventSubscriberBase

@@ -2,8 +2,9 @@
 #include <memory>
 
 #include "../behavior/base/TBehaviorBase.h"
+#include "TPropertyBase.h"
 
-namespace framework::property::behavior
+namespace framework
 {
   enum E_PROPERTY_BEHAVIOR_TYPE
   {
@@ -17,7 +18,7 @@ namespace framework::property::behavior
   };
 
   template <class TProperty>
-  struct tPropertyBehaviorData : framework::behavior::base::BehaviorDataBase
+  struct tPropertyBehaviorData : framework::BehaviorDataBase
   {
     tPropertyBehaviorData(const TProperty& value, E_PROPERTY_BEHAVIOR_TYPE behavior_type)
       : type(behavior_type),
@@ -31,7 +32,7 @@ namespace framework::property::behavior
 
   // Base class for property behaviors
   template <class TProperty>
-  class TPropertyBehaviorBase : public framework::behavior::base::TBehaviorBase<tPropertyBehaviorData<TProperty>>
+  class TPropertyBehaviorBase : public framework::TBehaviorBase<tPropertyBehaviorData<TProperty>>
   {
   public:
     TPropertyBehaviorBase(const TProperty& default_value, TProperty* pProperty)
@@ -42,7 +43,7 @@ namespace framework::property::behavior
 
     TPropertyBehaviorBase() = default;
     // Virtual methods to be overridden by derived classes for specific behaviors
-    void executeBehavior(std::shared_ptr<framework::behavior::base::BehaviorDataBase> pData) override
+    void executeBehavior(std::shared_ptr<framework::BehaviorDataBase> pData) override
     {
       auto typed = std::static_pointer_cast<tPropertyBehaviorData<TProperty>>(pData);
       switch (typed->type)

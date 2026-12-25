@@ -3,9 +3,9 @@
 
 #include "../../../framework/events/TEventBase.h"
 
-namespace openGL::core::events
+namespace openGL
 {
-  class ViewPortChangeEventData : public framework::events::EventDataBase
+  class ViewPortChangeEventData : public framework::EventDataBase
   {
   public:
     ViewPortChangeEventData(GLFWwindow* p_glfw_window, int width, int height)
@@ -21,7 +21,7 @@ namespace openGL::core::events
     int height = 600;
   };
 
-  class ViewPortChangeEvent : public framework::events::TEventBase<ViewPortChangeEventData>
+  class ViewPortChangeEvent : public framework::TEventBase<ViewPortChangeEventData>
   {
   public:
     ViewPortChangeEvent() : TEventBase<ViewPortChangeEventData>("View Port Changed Event")

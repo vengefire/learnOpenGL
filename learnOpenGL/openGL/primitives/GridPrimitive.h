@@ -2,19 +2,19 @@
 #include "SegmentedTypedPrimitiveBase.h"
 #include "TypedPrimitiveBase.h"
 
-namespace openGL::primitives
+namespace openGL
 {
   class GridPrimitive : public SegmentedTypedPrimitiveBase<GridPrimitive>
   {
   public:
-    GridPrimitive(const entity::property::EntityPropertyDimensions& dimensions,
-                  const entity::property::EntityPropertyDimensions& segments)
+    GridPrimitive(const EntityPropertyDimensions& dimensions,
+                  const EntityPropertyDimensions& segments)
       : SegmentedTypedPrimitiveBase<GridPrimitive>(dimensions, segments)
     {
       centered_ = true;
     }
 
-    GridPrimitive(entity::property::EntityPropertyDimensions dimensions, float grid_line_spacing)
+    GridPrimitive(EntityPropertyDimensions dimensions, float grid_line_spacing)
       : GridPrimitive(dimensions, glm::vec3(grid_line_spacing, grid_line_spacing, grid_line_spacing))
     {
     }
@@ -28,7 +28,7 @@ namespace openGL::primitives
     }
 
   protected:
-    mesh::MeshBase generate_primitive_mesh() override
+    MeshBase generate_primitive_mesh() override
     {
       _vertices.clear();
       _indices.clear();
@@ -72,7 +72,7 @@ namespace openGL::primitives
         }
       }
 
-      auto mesh = mesh::MeshBase{ _vertices, _indices };
+      auto mesh = MeshBase{ _vertices, _indices };
       mesh.DrawLines = true;
       return mesh;
     }

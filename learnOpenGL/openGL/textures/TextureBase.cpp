@@ -1,7 +1,7 @@
 #include "TextureBase.h"
 #include "../../dep/stb/stb_image.h"
 
-namespace openGL::textures
+namespace openGL
 {
   TextureBase::TextureBase()
   {
@@ -46,4 +46,4 @@ namespace openGL::textures
     glBindTexture(GL_TEXTURE_2D, textureID_);
   }
 
-} // namespace openGL::textures
+} // namespace openGL

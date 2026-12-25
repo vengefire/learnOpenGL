@@ -12,9 +12,9 @@
 #include "../core/events/FrameRenderEvent.h"
 #include "../core/events/MouseInputEvent.h"
 
-namespace openGL::camera
+namespace openGL
 {
-	class CameraBase : public entity::EntityBase
+	class CameraBase : public EntityBase
 	{
 	protected:
 		CameraBase() : first_mouse_(true)
@@ -22,7 +22,7 @@ namespace openGL::camera
 		}
 
 	public:
-		CameraBase(int id, std::string name, const std::shared_ptr<core::OpenGLCore>& pCore, glm::vec3 position, glm::vec3 camera_target)
+		CameraBase(int id, std::string name, const std::shared_ptr<OpenGLCore>& pCore, glm::vec3 position, glm::vec3 camera_target)
 			: EntityBase(id, name), m_pCore(pCore), first_mouse_(true)
 		{
 			CameraBase::initialize_entity_properties();
@@ -37,8 +37,8 @@ namespace openGL::camera
 			if (m_pCore)
 			{
 				auto renderEvent = m_pCore->get_render_event();
-				CameraSpeed->AddEventBehavior(
-					renderEvent, [this](const core::events::FrameRenderEventData& frameRenderEventData)
+                  CameraSpeed->AddEventBehavior(
+					renderEvent, [this](const FrameRenderEventData& frameRenderEventData)
 					{
 						return handleRenderEventForCameraSpeedProperty(
 							std::forward<decltype(frameRenderEventData)>(frameRenderEventData));
@@ -46,7 +46,7 @@ namespace openGL::camera
 
 				auto inputEvent = m_pCore->get_process_input_event();
 				Position->AddEventBehavior(
-					inputEvent, [this](const core::events::ProcessInputEventData& processInputEventData)
+					inputEvent, [this](const ProcessInputEventData& processInputEventData)
 					{
 						return handleInputEventForPositionProperty(
 							std::forward<decltype(processInputEventData)>(processInputEventData));
@@ -54,22 +54,22 @@ namespace openGL::camera
 
 				auto mouseEvent = m_pCore->get_mouse_input_event();
 				CameraZoom->AddEventBehavior(
-					mouseEvent, [this](const core::events::MouseInputEventData& mouseInputEventData)
+					mouseEvent, [this](const MouseInputEventData& mouseInputEventData)
 					{
 						return handleInputEventForCameraZoom(
 							std::forward<decltype(mouseInputEventData)>(mouseInputEventData));
 					});
 
 				Orientation->AddEventBehavior(
-					mouseEvent, [this](const core::events::MouseInputEventData& mouseInputEventData)
+					mouseEvent, [this](const MouseInputEventData& mouseInputEventData)
 					{
 						return handleInputEventForOrientationProperty(
 							std::forward<decltype(mouseInputEventData)>(mouseInputEventData));
 					});
 
 				ViewportSize->AddEventBehavior(
-					m_pCore->get_event<core::events::ViewPortChangeEvent>(),
-					[this](const core::events::ViewPortChangeEventData& viewPortChangeEventData)
+					m_pCore->get_event<ViewPortChangeEvent>(),
+					[this](const ViewPortChangeEventData& viewPortChangeEventData)
 					{
 						return handleFrameBufferSetEventForViewportSize(
 							std::forward<decltype(viewPortChangeEventData)>(viewPortChangeEventData));
@@ -79,36 +79,36 @@ namespace openGL::camera
 
 		//---------------------------------------------------------------
 		// Property Event Handlers
-		using PropertyBehaviorFloatData = framework::property::behavior::tPropertyBehaviorData<
-			framework::property::TPropertyBase<float>>;
+		using PropertyBehaviorFloatData = framework::tPropertyBehaviorData<
+			framework::TPropertyBase<float>>;
 
 		PropertyBehaviorFloatData handleRenderEventForCameraSpeedProperty(
-			const core::events::FrameRenderEventData& eventData)
+			const FrameRenderEventData& eventData)
 		{
 			float cameraSpeed = eventData.delta_time * 1.0f; // Adjust camera speed based on delta time
-			return {cameraSpeed, framework::property::behavior::ePropertyBehaviorTypeSet};
+			return {cameraSpeed, framework::ePropertyBehaviorTypeSet};
 		}
 
 		// Handle zooming in and out
-		PropertyBehaviorFloatData handleInputEventForCameraZoom(const core::events::MouseInputEventData& eventData)
+		PropertyBehaviorFloatData handleInputEventForCameraZoom(const MouseInputEventData& eventData)
 		{
-			return {eventData.y_offset, framework::property::behavior::ePropertyBehaviorTypeDeduct};
+			return {eventData.y_offset, framework::ePropertyBehaviorTypeDeduct};
 		}
 
-		using PropertyBehaviorVec2Data = framework::property::behavior::tPropertyBehaviorData<
-			framework::property::TPropertyBase<glm::vec2>>;
+		using PropertyBehaviorVec2Data = framework::tPropertyBehaviorData<
+			framework::TPropertyBase<glm::vec2>>;
 
 		PropertyBehaviorVec2Data handleFrameBufferSetEventForViewportSize(
-			const core::events::ViewPortChangeEventData& data)
+			const ViewPortChangeEventData& data)
 		{
-			return {glm::vec2{data.width, data.height}, framework::property::behavior::ePropertyBehaviorTypeSet};
+			return {glm::vec2{data.width, data.height}, framework::ePropertyBehaviorTypeSet};
 		}
 
-		using PropertyBehaviorVec3Data = framework::property::behavior::tPropertyBehaviorData<
-			framework::property::TPropertyBase<glm::vec3>>;
+		using PropertyBehaviorVec3Data = framework::tPropertyBehaviorData<
+			framework::TPropertyBase<glm::vec3>>;
 
 		PropertyBehaviorVec3Data handleInputEventForPositionProperty(
-			const core::events::ProcessInputEventData& eventData)
+			const ProcessInputEventData& eventData)
 		{
 			glm::vec3 newPosition = Position->PropertyValue;
 			if (enable_camera_movement_z)
@@ -146,11 +146,11 @@ namespace openGL::camera
 					newPosition += glm::normalize(glm::cross(front_, right_)) * CameraSpeed->PropertyValue;
 				}
 			}
-			return {EntityProperty3Vec(newPosition), framework::property::behavior::ePropertyBehaviorTypeSet};
+			return {EntityProperty3Vec(newPosition), framework::ePropertyBehaviorTypeSet};
 		}
 
 		PropertyBehaviorVec3Data handleInputEventForOrientationProperty(
-			const core::events::MouseInputEventData& eventData)
+			const MouseInputEventData& eventData)
 		{
 			if (first_mouse_)
 			{
@@ -161,7 +161,7 @@ namespace openGL::camera
 
 			if ((eventData.x_pos == 0.0 && eventData.y_pos == 0.0) || (!enable_pitch && !enable_yaw))
 			{
-				return {glm::vec3{0.0f}, framework::property::behavior::ePropertyBehaviorTypeIgnore};
+				return {glm::vec3{0.0f}, framework::ePropertyBehaviorTypeIgnore};
 				// Ignore event with zero position
 			}
 
@@ -171,13 +171,13 @@ namespace openGL::camera
 			handle_pitch_offset(eventData);
 			update_camera_vectors();
 
-			return {glm::vec3{0.0f}, framework::property::behavior::ePropertyBehaviorTypeIgnore};
+			return {glm::vec3{0.0f}, framework::ePropertyBehaviorTypeIgnore};
 		}
 
 		//---------------------------------------------------------------
 
 		static std::shared_ptr<CameraBase> Create(int id, std::string name,
-		                                          const std::shared_ptr<core::OpenGLCore>& pCore, glm::vec3 position,
+		                                          const std::shared_ptr<OpenGLCore>& pCore, glm::vec3 position,
 		                                          glm::vec3 camera_target)
 		{
 			auto newCamera = std::make_shared<CameraBase>(id, name, pCore, position, camera_target);
@@ -206,7 +206,7 @@ namespace openGL::camera
 			//return glm::ortho(-5.0f,5.0f,-5 / get_aspect_ratio(),5 / get_aspect_ratio(), -10.0f, 10.0f);
 		}
 
-		void handle_yaw_offset(const core::events::MouseInputEventData& eventData)
+		void handle_yaw_offset(const MouseInputEventData& eventData)
 		{
 			if (enable_yaw)
 			{
@@ -217,7 +217,7 @@ namespace openGL::camera
 			}
 		}
 
-		void handle_pitch_offset(const core::events::MouseInputEventData& eventData)
+		void handle_pitch_offset(const MouseInputEventData& eventData)
 		{
 			if (enable_pitch)
 			{
@@ -263,7 +263,7 @@ namespace openGL::camera
 		//float camera_zoom_ = 45.0f;  // Default "zoom" level for the camera, aka field of view (FOV)
 		EntityPropertyBool m_mouse_capture_rmb = false;
 		EntityPropertyBool m_mouse_capture_lmb = false;
-		std::shared_ptr<core::OpenGLCore> m_pCore;
+		std::shared_ptr<OpenGLCore> m_pCore;
 
 		void initialize_entity_properties() override
 		{

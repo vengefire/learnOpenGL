@@ -5,13 +5,13 @@
 
 #include "TypedPrimitiveBase.h"
 
-namespace openGL::primitives
+namespace openGL
 {
   class CubePrimitive :
     public TypedPrimitiveBase<CubePrimitive>
   {
   public:
-    CubePrimitive(entity::property::EntityPropertyDimensions dimensions) : TypedPrimitiveBase(dimensions)
+    CubePrimitive(EntityPropertyDimensions dimensions) : TypedPrimitiveBase(dimensions)
     {
     }
 
@@ -21,7 +21,7 @@ namespace openGL::primitives
       return TypedPrimitiveBase::generate_primitive(cubePrimitive);
     }
 
-    mesh::MeshBase generate_primitive_mesh() override
+    MeshBase generate_primitive_mesh() override
     {
       auto half_width = Dimensions.Width / 2.0f;
       auto half_height = Dimensions.Height / 2.0f;

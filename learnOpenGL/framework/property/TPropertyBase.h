@@ -4,7 +4,7 @@
 #include <iostream>
 #include "PropertyBase.h"
 
-namespace framework::property
+namespace framework
 {
   template<typename TProperty>
   concept Comparable = std::totally_ordered<TProperty>;

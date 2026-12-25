@@ -7,7 +7,7 @@
 
 #include "TEventBase.h"
 
-namespace framework::events
+namespace framework
 {
   class EventPublisher
   {

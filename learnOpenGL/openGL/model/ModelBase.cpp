@@ -1,8 +1,8 @@
 #include "ModelBase.h"
 
-namespace openGL::model
+namespace openGL
 {
-  ModelBase::ModelBase(mesh::MeshBase mesh, const std::shared_ptr<shaders::ShaderProgram>& shader_program, const std::shared_ptr<camera::CameraBase>& camera) :
+  ModelBase::ModelBase(MeshBase mesh, const std::shared_ptr<ShaderProgram>& shader_program, const std::shared_ptr<CameraBase>& camera) :
     shader_program_(shader_program),
     camera_(camera)
   {
@@ -76,12 +76,12 @@ namespace openGL::model
 
   void ModelBase::set_texture_from_file(const std::string& textureFilePath, bool flip_vertically)
   {
-    auto texture_ = std::make_shared<textures::TextureBase>();
+    auto texture_ = std::make_shared<TextureBase>();
     texture_->loadFromFile(textureFilePath, flip_vertically);
     set_texture(texture_);
   }
 
-  void ModelBase::set_texture(const std::shared_ptr<textures::TextureBase>& texture)
+  void ModelBase::set_texture(const std::shared_ptr<TextureBase>& texture)
   {
     textures_.push_back(texture);
   }
@@ -163,7 +163,7 @@ namespace openGL::model
     }
   }
 
-  void ModelBase::set_mesh(const mesh::MeshBase& mesh)
+  void ModelBase::set_mesh(const MeshBase& mesh)
   {
     mesh_ = mesh;
     initialize_buffers();

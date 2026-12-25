@@ -4,7 +4,7 @@
 
 #include "BehaviorDataBase.h"
 
-namespace framework::behavior::base
+namespace framework
 {
   // Base class for property behaviors
   class BehaviorBase

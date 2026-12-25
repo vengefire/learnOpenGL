@@ -1,7 +1,7 @@
 #pragma once
 
 
-namespace framework::property
+namespace framework
 {
   class PropertyHostBase;
 

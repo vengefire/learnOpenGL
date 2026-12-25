@@ -3,14 +3,14 @@
 
 #include "PrimitiveBase.h"
 
-namespace openGL::primitives
+namespace openGL
 {
   class UVSpherePrimitive :
     public SegmentedTypedPrimitiveBase<UVSpherePrimitive>
   {
   public:
-    UVSpherePrimitive(const entity::property::EntityPropertyDimensions& dimensions,
-      const entity::property::EntityPropertyDimensions& segments)
+    UVSpherePrimitive(const EntityPropertyDimensions& dimensions,
+      const EntityPropertyDimensions& segments)
       : SegmentedTypedPrimitiveBase<UVSpherePrimitive>(dimensions, segments)
     {
     }
@@ -27,7 +27,7 @@ namespace openGL::primitives
       return uvSpherePrimitive;
     }
 
-    mesh::MeshBase generate_primitive_mesh() override
+    MeshBase generate_primitive_mesh() override
     {
       _vertices.clear();
       _indices.clear();

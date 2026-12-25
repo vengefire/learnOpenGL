@@ -3,7 +3,7 @@
 
 #include "TEntityPropertyBase.h"
 
-namespace openGL::entity::property
+namespace openGL
 {
   class EntityPropertyName :
     public TEntityPropertyBase<std::string>

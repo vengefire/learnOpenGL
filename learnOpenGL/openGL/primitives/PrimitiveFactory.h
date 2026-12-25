@@ -8,7 +8,7 @@
 #include "UVSpherePrimitive.h"
 #include "../entity/property/EntityPropertyDimensions.h"
 
-namespace openGL::primitives
+namespace openGL
 {
   class PrimitiveFactory
   {
@@ -34,7 +34,7 @@ namespace openGL::primitives
     }
 
     static std::shared_ptr<PrimitiveBase> create_primitive(EPrimitiveType primitive_type,
-                                                           entity::property::EntityPropertyDimensions dimensions)
+                                                           EntityPropertyDimensions dimensions)
     {
       switch (primitive_type)
       {
@@ -56,9 +56,9 @@ namespace openGL::primitives
     }
 
     static std::shared_ptr<PrimitiveBase> create_segmented_primitive(ESegmentedPrimitiveType primitive_type,
-                                                                     entity::property::EntityPropertyDimensions
+                                                                     EntityPropertyDimensions
                                                                      dimensions,
-                                                                     entity::property::EntityPropertyDimensions
+                                                                     EntityPropertyDimensions
                                                                      segments)
     {
       switch (primitive_type)

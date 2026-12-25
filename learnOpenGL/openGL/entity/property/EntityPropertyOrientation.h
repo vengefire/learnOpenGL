@@ -3,9 +3,9 @@
 #include <glm/detail/type_vec3.hpp>
 #include "TEntityPropertyBase.h"
 
-namespace openGL::entity::property
+namespace openGL
 {
-  class EntityPropertyOrientation : public openGL::entity::property::TEntityPropertyBase<glm::vec3>
+  class EntityPropertyOrientation : public TEntityPropertyBase<glm::vec3>
   {
   public:
     EntityPropertyOrientation() = default;

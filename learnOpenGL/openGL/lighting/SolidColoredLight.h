@@ -2,14 +2,14 @@
 #include "../entity/property/EntityPropertyColor.h"
 #include "base/LightModelBase.h"
 
-namespace openGL::lighting
+namespace openGL
 {
   class SolidColoredLight :
     public LightModelBase
   {
   public:
-    SolidColoredLight(const entity::property::EntityPropertyColor& color, const mesh::MeshBase& mesh, const std::shared_ptr<shaders::ShaderProgram>& shader,
-      const std::shared_ptr<camera::CameraBase>& camera)
+    SolidColoredLight(const EntityPropertyColor& color, const MeshBase& mesh, const std::shared_ptr<ShaderProgram>& shader,
+      const std::shared_ptr<CameraBase>& camera)
       : LightModelBase(mesh, shader, camera)
         , color_(color)
     {
@@ -20,20 +20,20 @@ namespace openGL::lighting
   protected:
     glm::mat4 calculate_translation() override;
 
-    entity::property::EntityPropertyColor color_{ glm::vec4(1.0f, 1.0f, 1.0f, 1.0f) };
+    EntityPropertyColor color_{ glm::vec4(1.0f, 1.0f, 1.0f, 1.0f) };
 
   public:
-    [[nodiscard]] entity::property::EntityPropertyColor color() const
+    [[nodiscard]] EntityPropertyColor color() const
     {
       return color_;
     }
 
-    void set_color(const entity::property::EntityPropertyColor& color)
+    void set_color(const EntityPropertyColor& color)
     {
       color_ = color;
     }
 
-    __declspec(property(get = color, put = set_color)) entity::property::EntityPropertyColor Color;
+    __declspec(property(get = color, put = set_color)) EntityPropertyColor Color;
   };
 
   inline glm::mat4 SolidColoredLight::calculate_translation()

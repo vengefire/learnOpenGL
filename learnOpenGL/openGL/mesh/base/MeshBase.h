@@ -2,20 +2,20 @@
 #include <vector>
 #include "VertexBase.h"
 
-namespace openGL::mesh
+namespace openGL
 {
   class MeshBase
   {
   public:
     MeshBase() = default;
-    MeshBase(const std::vector<base::VertexBase>& vertices, const std::vector<unsigned int>& indices,
+    MeshBase(const std::vector<VertexBase>& vertices, const std::vector<unsigned int>& indices,
              const glm::vec4& default_color = { 0.5f, 0.5f, 0.5f, 0.5f })
       : MeshBase(vertices, default_color)
     {
       indices_ = indices;
     }
 
-    MeshBase(const std::vector<base::VertexBase>& vertices, const glm::vec4& default_color = {0.5f, 0.5f, 0.5f, 0.5f})
+    MeshBase(const std::vector<VertexBase>& vertices, const glm::vec4& default_color = {0.5f, 0.5f, 0.5f, 0.5f})
       : vertices_(vertices),
         default_color_(default_color)
     {
@@ -68,9 +68,9 @@ namespace openGL::mesh
     }
 
   protected:
-    std::vector<base::VertexBase> vertices_;
+    std::vector<VertexBase> vertices_;
     std::vector<unsigned int> indices_;
-    entity::property::EntityPropertyColor default_color_;
+    EntityPropertyColor default_color_;
     bool draw_lines_ = false; // Flag to indicate if the mesh should be drawn as lines
 
   public:
@@ -86,17 +86,17 @@ namespace openGL::mesh
 
     __declspec(property(get = draw_lines, put = set_draw_lines)) bool DrawLines;
 
-    [[nodiscard]] std::vector<base::VertexBase> vertices() const
+    [[nodiscard]] std::vector<VertexBase> vertices() const
     {
       return vertices_;
     }
 
-    void set_vertices(const std::vector<base::VertexBase>& vertices)
+    void set_vertices(const std::vector<VertexBase>& vertices)
     {
       vertices_ = vertices;
     }
 
-    __declspec(property(get = vertices, put = set_vertices)) std::vector<base::VertexBase> Vertices;
+    __declspec(property(get = vertices, put = set_vertices)) std::vector<VertexBase> Vertices;
 
     [[nodiscard]] std::vector<unsigned int> indices() const
     {
@@ -110,17 +110,17 @@ namespace openGL::mesh
 
     __declspec(property(get = indices, put = set_indices)) std::vector<unsigned int> Indices;
 
-    [[nodiscard]] entity::property::EntityPropertyColor default_color() const
+    [[nodiscard]] EntityPropertyColor default_color() const
     {
       return default_color_;
     }
 
-    void set_default_color(const entity::property::EntityPropertyColor& default_color)
+    void set_default_color(const EntityPropertyColor& default_color)
     {
       default_color_ = default_color;
     }
 
-    __declspec(property(get = default_color, put = set_default_color)) entity::property::EntityPropertyColor
+    __declspec(property(get = default_color, put = set_default_color)) EntityPropertyColor
     DefaultColor;
   };
 }

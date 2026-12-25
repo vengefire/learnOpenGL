@@ -2,13 +2,13 @@
 #include "SegmentedTypedPrimitiveBase.h"
 #include "TypedPrimitiveBase.h"
 
-namespace openGL::primitives
+namespace openGL
 {
   class CirclePrimitive : public SegmentedTypedPrimitiveBase<CirclePrimitive>
   {
   public:
-    CirclePrimitive(const entity::property::EntityPropertyDimensions& dimensions,
-                    const entity::property::EntityPropertyDimensions& segments)
+    CirclePrimitive(const EntityPropertyDimensions& dimensions,
+                    const EntityPropertyDimensions& segments)
       : SegmentedTypedPrimitiveBase<CirclePrimitive>(dimensions, segments)
     {
     }
@@ -35,7 +35,7 @@ namespace openGL::primitives
     }
 
   protected:
-    mesh::MeshBase generate_primitive_mesh() override
+    MeshBase generate_primitive_mesh() override
     {
       _vertices.clear();
       _indices.clear();

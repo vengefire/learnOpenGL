@@ -6,7 +6,7 @@
 #include "EventDataBase.h"
 #include "EventSubscriberBase.h"
 
-namespace framework::events
+namespace framework
 {
   class EventBase
   {

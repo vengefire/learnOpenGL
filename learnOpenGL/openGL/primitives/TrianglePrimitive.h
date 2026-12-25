@@ -1,13 +1,13 @@
 #pragma once
 #include "PrimitiveBase.h"
 
-namespace openGL::primitives
+namespace openGL
 {
   class TrianglePrimitive :
     public TypedPrimitiveBase<TrianglePrimitive>
   {
   public:
-    TrianglePrimitive(entity::property::EntityPropertyDimensions dimensions)
+    TrianglePrimitive(EntityPropertyDimensions dimensions)
       : TypedPrimitiveBase(dimensions)
     {
     }
@@ -19,7 +19,7 @@ namespace openGL::primitives
       return trianglePrimitive;
     }
 
-    mesh::MeshBase generate_primitive_mesh() override
+    MeshBase generate_primitive_mesh() override
     {
       _vertices.clear();
       _indices.clear();

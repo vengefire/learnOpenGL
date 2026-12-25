@@ -5,20 +5,20 @@
 #include "../learnOpenGL/openGL/mesh/base/VertexBase.h"
 #include "../mesh/base/MeshBase.h"
 
-namespace openGL::primitives
+namespace openGL
 {
   template <class TDerived>
   class TypedPrimitiveBase : public PrimitiveBase
   {
   public:
-    TypedPrimitiveBase(const entity::property::EntityPropertyDimensions& dimensions)
+    TypedPrimitiveBase(const EntityPropertyDimensions& dimensions)
       : PrimitiveBase(dimensions)
     {
     }
 
     ~TypedPrimitiveBase() override = default;
 
-    const mesh::MeshBase& Generate()
+    const MeshBase& Generate()
     {
       Mesh = generate_primitive_mesh();
       return Mesh;

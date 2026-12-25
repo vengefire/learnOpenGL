@@ -1,15 +1,15 @@
 #include "LightModelBase.h"
 
-namespace openGL::lighting
+namespace openGL
 {
   LightModelBase::LightModelBase(
-    const mesh::MeshBase& mesh, 
-    const std::shared_ptr<shaders::ShaderProgram>& shader,
-    const std::shared_ptr<camera::CameraBase>& camera) : ModelBase(mesh, shader, camera)
+    const MeshBase& mesh,
+    const std::shared_ptr<ShaderProgram>& shader,
+    const std::shared_ptr<CameraBase>& camera) : ModelBase(mesh, shader, camera)
   {
   }
 
-  LightModelBase::LightModelBase(const model::ModelBase& model) : ModelBase(model)
+  LightModelBase::LightModelBase(const ModelBase& model) : ModelBase(model)
   {
   }
 

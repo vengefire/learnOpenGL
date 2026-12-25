@@ -2,11 +2,11 @@
 
 #include "../base/TEventBehaviorBase.h"
 
-namespace framework::behavior::event::property
+namespace framework
 {
   template <class TEventData, class TBehaviorData>
-  class TEventPropertyBehavior :
-    public framework::behavior::event::base::TEventBehaviorBase<TEventData, TBehaviorData>
+  class TEventPropertyBehaviorBase :
+    public framework::TEventBehaviorBase<TEventData, TBehaviorData>
   {
   };
 

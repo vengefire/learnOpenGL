@@ -3,7 +3,7 @@
 #include <glm/detail/type_vec3.hpp>
 #include "TEntityPropertyBase.h"
 
-namespace openGL::entity::property
+namespace openGL
 {
   class EntityPropertyDimensions : public TEntityPropertyBase<glm::vec3>
   {

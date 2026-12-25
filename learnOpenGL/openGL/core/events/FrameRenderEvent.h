@@ -1,9 +1,9 @@
 #pragma once
 #include "../../../framework/events/TEventBase.h"
 
-namespace openGL::core::events
+namespace openGL
 {
-  class FrameRenderEventData : public framework::events::EventDataBase
+  class FrameRenderEventData : public framework::EventDataBase
   {
   public:
     FrameRenderEventData(double delta_time, double last_frame)
@@ -15,7 +15,7 @@ namespace openGL::core::events
     double last_frame = 0.0f; // Time of the last frame
   };
 
-  class FrameRenderEvent : public framework::events::TEventBase<FrameRenderEventData>
+  class FrameRenderEvent : public framework::TEventBase<FrameRenderEventData>
   {
   public:
     FrameRenderEvent() : TEventBase<FrameRenderEventData>("Frame Render Event")

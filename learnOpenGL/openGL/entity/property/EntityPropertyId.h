@@ -1,7 +1,7 @@
 #pragma once
 #include "TEntityPropertyBase.h"
 
-namespace openGL::entity::property
+namespace openGL
 {
   class EntityPropertyId :
     public TEntityPropertyBase<unsigned int>

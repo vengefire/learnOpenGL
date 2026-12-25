@@ -1,9 +1,9 @@
 #pragma once
 #include "../../../events/EventSubscriberBase.h"
 
-namespace framework::behavior::event::base
+namespace framework
 {
-  class EventBehaviorBase : public events::EventSubscriberBase
+  class EventBehaviorBase : public EventSubscriberBase
   {
   public:
     EventBehaviorBase() = default;

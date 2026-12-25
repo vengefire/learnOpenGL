@@ -4,10 +4,10 @@
 #include <glm/detail/type_vec2.hpp>
 #include "../../../learnOpenGL/learnOpenGL/framework/property/TPropertyBase.h"
 
-namespace openGL::mesh::base::property
+namespace openGL
 {
   class VertexBasePropertyTexelCoordinates :
-    public framework::property::TPropertyBase<glm::vec2>
+    public framework::TPropertyBase<glm::vec2>
   {
   public:
     VertexBasePropertyTexelCoordinates() = default;

@@ -1,6 +1,6 @@
 #pragma once
 
-namespace framework::behavior::base
+namespace framework
 {
   class BehaviorDataBase
   {

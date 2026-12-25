@@ -1,9 +1,9 @@
 #pragma once
 #include "../../entity/EntityBase.h"
 
-namespace openGL::lighting
+namespace openGL
 {
-  class LightBase : public entity::EntityBase
+  class LightBase : public EntityBase
   {
   public:
     LightBase() = default;

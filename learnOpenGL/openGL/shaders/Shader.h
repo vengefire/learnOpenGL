@@ -2,7 +2,7 @@
 
 #include "../../config.h"
 
-namespace openGL::shaders
+namespace openGL
 {
   class Shader
   {

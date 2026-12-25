@@ -5,7 +5,7 @@
 #include <glm/detail/type_mat4x4.hpp>
 #include <glm/gtc/type_ptr.inl>
 
-namespace openGL::shaders
+namespace openGL
 {
   void ShaderProgram::load_shader_from_file(const std::string& shaderSourcePath, GLenum shaderType)
   {

@@ -1,6 +1,6 @@
 #pragma once
 
-namespace framework::property
+namespace framework
 {
   // TPropertyBaseMorphOperands is a base class for properties that can be morphed or transformed.
   template <class TDerived, class TProperty>

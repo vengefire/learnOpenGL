@@ -1,6 +1,6 @@
 #pragma once
 
-namespace framework::events
+namespace framework
 {
   class EventDataBase
   {

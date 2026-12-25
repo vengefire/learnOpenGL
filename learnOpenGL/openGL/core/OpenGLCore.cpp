@@ -2,14 +2,14 @@
 
 #include "../model/ModelBase.h"
 
-namespace openGL::core
+namespace openGL
 {
-	void OpenGLCore::handle_event(std::shared_ptr<events::ViewPortChangeEventData> pEventData)
+	void OpenGLCore::handle_event(std::shared_ptr<ViewPortChangeEventData> pEventData)
 	{
 		glViewport(0, 0, pEventData->width, pEventData->height);
 	}
 
-	void OpenGLCore::handle_event(std::shared_ptr<events::ProcessInputEventData> pEventData)
+	void OpenGLCore::handle_event(std::shared_ptr<ProcessInputEventData> pEventData)
 	{
 		if (glfwGetKey(pEventData->window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
 		{
@@ -53,7 +53,7 @@ namespace openGL::core
 	void OpenGLCore::set_viewport_and_framebuffer_callback(int width, int height)
 	{
 		glViewport(0, 0, width, height);
-		auto viewPortChangedEvent = add_event(std::make_shared<events::ViewPortChangeEvent>());
+		auto viewPortChangedEvent = add_event(std::make_shared<ViewPortChangeEvent>());
 		glfwSetFramebufferSizeCallback(
 			pWindow_.get(),
 			[](GLFWwindow* window, int width, int height)
@@ -61,21 +61,21 @@ namespace openGL::core
 				auto pThisCore = static_cast<OpenGLCore*>(glfwGetWindowUserPointer(window));
 				if (pThisCore)
 				{
-					if (auto viewPortChangedEvent = pThisCore->get_event<events::ViewPortChangeEvent>())
+					if (auto viewPortChangedEvent = pThisCore->get_event<ViewPortChangeEvent>())
 					{
 						viewPortChangedEvent->emit_event(
-							std::make_shared<events::ViewPortChangeEventData>(window, width, height));
+							std::make_shared<ViewPortChangeEventData>(window, width, height));
 					}
 				}
 			}
 		);
 		glfwSetWindowUserPointer(pWindow_.get(), this);
-		viewPortChangedEvent->register_subscriber(std::static_pointer_cast<TEventSubscriberBase<events::ViewPortChangeEventData>>(shared_from_this()));
+		viewPortChangedEvent->register_subscriber(std::static_pointer_cast<TEventSubscriberBase<ViewPortChangeEventData>>(shared_from_this()));
 	}
 
 	void OpenGLCore::ConfigureMouseEvents()
 	{
-		add_event(std::make_shared<events::MouseInputEvent>());
+		add_event(std::make_shared<MouseInputEvent>());
 
 		glfwSetCursorPosCallback(pWindow_.get(), [](GLFWwindow* window, double xpos, double ypos)
 		{
@@ -85,7 +85,7 @@ namespace openGL::core
 				auto mouseInputEvent = pThisCore->get_mouse_input_event();
 				if (mouseInputEvent)
 				{
-					mouseInputEvent->emit_event(std::make_shared<events::MouseInputEventData>(xpos, ypos, 0, 0, 0, 0));
+					mouseInputEvent->emit_event(std::make_shared<MouseInputEventData>(xpos, ypos, 0, 0, 0, 0));
 				}
 			}
 		});
@@ -99,7 +99,7 @@ namespace openGL::core
 				if (mouseInputEvent)
 				{
 					mouseInputEvent->emit_event(
-						std::make_shared<events::MouseInputEventData>(0, 0, 0, 0, button, action));
+						std::make_shared<MouseInputEventData>(0, 0, 0, 0, button, action));
 				}
 			}
 		});
@@ -113,7 +113,7 @@ namespace openGL::core
 				if (mouseInputEvent)
 				{
 					mouseInputEvent->emit_event(
-						std::make_shared<events::MouseInputEventData>(0, 0, xoffset, yoffset, 0, 0));
+						std::make_shared<MouseInputEventData>(0, 0, xoffset, yoffset, 0, 0));
 				}
 			}
 		});
@@ -121,13 +121,13 @@ namespace openGL::core
 
 	void OpenGLCore::ConfigureInputEvents()
 	{
-		auto inputEvent = add_event(std::make_shared<events::ProcessInputEvent>(pWindow_.get(), 0.0f));
-		inputEvent->register_subscriber(std::static_pointer_cast<TEventSubscriberBase<events::ProcessInputEventData>>(shared_from_this()));
+		auto inputEvent = add_event(std::make_shared<ProcessInputEvent>(pWindow_.get(), 0.0f));
+		inputEvent->register_subscriber(std::static_pointer_cast<TEventSubscriberBase<ProcessInputEventData>>(shared_from_this()));
 	}
 
 	void OpenGLCore::ConfigureFrameRenderEvents()
 	{
-		add_event(std::make_shared<events::FrameRenderEvent>());
+		add_event(std::make_shared<FrameRenderEvent>());
 	}
 
 	void OpenGLCore::create_glfw_window(int width, int height, const char* title)
@@ -165,9 +165,9 @@ namespace openGL::core
 			double deltaTime = currentFrame - lastFrame;
 			lastFrame = currentFrame;
 
-			emit_event<events::ProcessInputEvent>();
-			emit_event<events::FrameRenderEvent>(
-				std::make_shared<events::FrameRenderEventData>(deltaTime, lastFrame));
+			emit_event<ProcessInputEvent>();
+			emit_event<FrameRenderEvent>(
+				std::make_shared<FrameRenderEventData>(deltaTime, lastFrame));
 
 			glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
 			//glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
@@ -222,7 +222,7 @@ namespace openGL::core
 		return pWindow_;
 	}
 
-	void OpenGLCore::addModel(std::shared_ptr<model::ModelBase> model)
+	void OpenGLCore::addModel(std::shared_ptr<ModelBase> model)
 	{
 		models_.push_back(model);
 	}

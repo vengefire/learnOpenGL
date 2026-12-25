@@ -2,15 +2,15 @@
 #include "LightBase.h"
 #include "../../model/ModelBase.h"
 
-namespace openGL::lighting
+namespace openGL
 {
   class LightModelBase :
       public LightBase,
-      public model::ModelBase
+      public ModelBase
   {
     public:
-    LightModelBase(const mesh::MeshBase& mesh, const std::shared_ptr<shaders::ShaderProgram>& shader, const std::shared_ptr<camera::CameraBase>& camera);
-    LightModelBase(const model::ModelBase& model);
+    LightModelBase(const MeshBase& mesh, const std::shared_ptr<ShaderProgram>& shader, const std::shared_ptr<CameraBase>& camera);
+    LightModelBase(const ModelBase& model);
     ~LightModelBase() override;
 
   protected:

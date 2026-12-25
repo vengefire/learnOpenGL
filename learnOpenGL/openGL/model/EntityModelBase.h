@@ -3,15 +3,15 @@
 #include "../entity/EntityBase.h"
 #include "../../framework/property/TPropertyBase.h"
 
-namespace openGL::model
+namespace openGL
 {
   class EntityModelBase :
     public ModelBase,
-    public entity::EntityBase
+    public EntityBase
   {
   public:
-    EntityModelBase(const mesh::MeshBase& mesh, const std::shared_ptr<shaders::ShaderProgram>& shader_program,
-                    const std::shared_ptr<camera::CameraBase>& camera)
+    EntityModelBase(const MeshBase& mesh, const std::shared_ptr<ShaderProgram>& shader_program,
+                    const std::shared_ptr<CameraBase>& camera)
       : ModelBase(mesh, shader_program, camera)
     {
     }

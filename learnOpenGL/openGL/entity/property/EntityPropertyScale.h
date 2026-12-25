@@ -4,7 +4,7 @@
 
 #include "TEntityPropertyBase.h"
 
-namespace openGL::entity::property
+namespace openGL
 {
   class EntityPropertyScale : public TEntityPropertyBase<glm::vec3>
   {

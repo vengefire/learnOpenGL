@@ -4,9 +4,9 @@
 #include "../../../framework/events/TEventBase.h"
 #include "../../../framework/events/EventDataBase.h"
 
-namespace openGL::core::events
+namespace openGL
 {
-  class ProcessInputEventData : public framework::events::EventDataBase
+  class ProcessInputEventData : public framework::EventDataBase
   {
   public:
     ProcessInputEventData(GLFWwindow* window, float deltaTime)
@@ -18,7 +18,7 @@ namespace openGL::core::events
     float delta_time;
   };
 
-  class ProcessInputEvent : public framework::events::TEventBase<ProcessInputEventData>
+  class ProcessInputEvent : public framework::TEventBase<ProcessInputEventData>
   {
   public:
     ProcessInputEvent(GLFWwindow* window, float deltaTime)

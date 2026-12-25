@@ -9,38 +9,38 @@
 #include "events/ViewPortChangeEvent.h"
 
 
-namespace openGL::model
+namespace openGL
 {
 	class ModelBase;
 }
 
-namespace openGL::core
+namespace openGL
 {
 	class OpenGLCore
-		: public framework::events::EventPublisher,
-		  public framework::events::TEventSubscriberBase<events::ProcessInputEventData>,
-		  public framework::events::TEventSubscriberBase<events::ViewPortChangeEventData>,
+		: public framework::EventPublisher,
+		  public framework::TEventSubscriberBase<ProcessInputEventData>,
+		  public framework::TEventSubscriberBase<ViewPortChangeEventData>,
 	      public std::enable_shared_from_this<OpenGLCore>
 	{
 	public:
-		void handle_event(std::shared_ptr<events::ViewPortChangeEventData> pEventData) override;
+		void handle_event(std::shared_ptr<ViewPortChangeEventData> pEventData) override;
 		static void glfwFramebufferSizeCallbackWrapper(GLFWwindow* window, int width, int height);
 
-		std::shared_ptr<events::ProcessInputEvent> get_process_input_event() const
+		std::shared_ptr<ProcessInputEvent> get_process_input_event() const
 		{
-			return get_event<events::ProcessInputEvent>();
+			return get_event<ProcessInputEvent>();
 		}
 
-		void handle_event(std::shared_ptr<events::ProcessInputEventData> pEventData) override;
+		void handle_event(std::shared_ptr<ProcessInputEventData> pEventData) override;
 
-		std::shared_ptr<events::FrameRenderEvent> get_render_event()
+		std::shared_ptr<FrameRenderEvent> get_render_event()
 		{
-			return get_event<events::FrameRenderEvent>();
+			return get_event<FrameRenderEvent>();
 		}
 
-		std::shared_ptr<events::MouseInputEvent> get_mouse_input_event()
+		std::shared_ptr<MouseInputEvent> get_mouse_input_event()
 		{
-			return get_event<events::MouseInputEvent>();
+			return get_event<MouseInputEvent>();
 		}
 
 		OpenGLCore(int majorVersion, int minorVersion);
@@ -59,7 +59,7 @@ namespace openGL::core
 		void set_viewport_and_framebuffer_callback(int width, int height);
 		std::shared_ptr<GLFWwindow> getWindow();
 
-		void addModel(std::shared_ptr<model::ModelBase> model);
+		void addModel(std::shared_ptr<ModelBase> model);
 
 	protected:
 		void init(int majorVersion, int minorVersion);
@@ -69,6 +69,6 @@ namespace openGL::core
 		bool cursorCaptureMode = false;
 		bool wireFrameMode = false;
 		std::shared_ptr<GLFWwindow> pWindow_;
-		std::vector<std::shared_ptr<model::ModelBase>> models_;
+		std::vector<std::shared_ptr<ModelBase>> models_;
 	};
 }
