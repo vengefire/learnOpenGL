@@ -9,7 +9,7 @@ namespace openGL
       public ModelBase
   {
     public:
-    LightModelBase(const MeshBase& mesh, const std::shared_ptr<ShaderProgram>& shader, const std::shared_ptr<CameraBase>& camera);
+    LightModelBase(const MeshBase& mesh, const std::shared_ptr<ShaderProgram>& shader);
     LightModelBase(const ModelBase& model);
     ~LightModelBase() override;
 

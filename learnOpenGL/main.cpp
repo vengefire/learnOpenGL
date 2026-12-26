@@ -49,7 +49,7 @@ int main()
     {
       auto primitive = openGL::PrimitiveFactory::create_primitive(primitive_type, dimensions);
       primitive->Mesh.DefaultColor = default_color; // Set the default color for the primitive
-      return std::make_shared<openGL::EntityModelBase>(primitive->Mesh, shader, camera);
+      return std::make_shared<openGL::EntityModelBase>(primitive->Mesh, shader);
     };
 
     auto generate_segmented_model = [camera](const std::shared_ptr<openGL::ShaderProgram>& shader,
@@ -61,7 +61,7 @@ int main()
       auto primitive = openGL::PrimitiveFactory::create_segmented_primitive(
         primitive_type, dimensions, segments);
       primitive->Mesh.DefaultColor = default_color; // Set the default color for the primitive
-      return std::make_shared<openGL::EntityModelBase>(primitive->Mesh, shader, camera);
+      return std::make_shared<openGL::EntityModelBase>(primitive->Mesh, shader);
     };
 
     auto grid_model = generate_segmented_model(defaultColouredVertexShader,
@@ -99,7 +99,7 @@ int main()
                                                  openGL::PrimitiveFactory::UVSphere, glm::vec3(1.0f),
                                                  glm::vec3(16, 12, 0), glm::vec4(1.0f, 1.0, 1.0, 1.0));
 
-    auto solidColoredLight = std::make_shared<openGL::SolidColoredLight>(glm::vec4(0.75f), sphere_model->Mesh, defaultColouredVertexShader, camera);
+    auto solidColoredLight = std::make_shared<openGL::SolidColoredLight>(glm::vec4(0.75f), sphere_model->Mesh, defaultColouredVertexShader);
     *solidColoredLight->Position += glm::vec3(2.0f, 2.0f, -3.0f);
     *solidColoredLight->Scale = glm::vec3(0.7f);
 
@@ -147,7 +147,7 @@ int main()
     auto camera_focal_point = sphere_model2->Position->PropertyValue;
     camera->LookAt(camera_focal_point);
 
-    pCore->run();
+    pCore->run(camera);
 
     return 0;
   }

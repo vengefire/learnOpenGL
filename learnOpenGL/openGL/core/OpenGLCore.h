@@ -11,6 +11,7 @@
 
 namespace openGL
 {
+	class CameraBase;
 	class ModelBase;
 }
 
@@ -46,7 +47,7 @@ namespace openGL
 		OpenGLCore(int majorVersion, int minorVersion);
 		~OpenGLCore() override;
 		void createWindow(int width, int height, const char* title);
-		void run() const;
+		void run(std::shared_ptr<CameraBase> camera) const;
 		void toggleWireFrameMode();
 		void toggleCursorCaptureMode();
 		void enable_depth_testing() const;

@@ -8,10 +8,8 @@ namespace openGL
     public LightModelBase
   {
   public:
-    SolidColoredLight(const EntityPropertyColor& color, const MeshBase& mesh, const std::shared_ptr<ShaderProgram>& shader,
-      const std::shared_ptr<CameraBase>& camera)
-      : LightModelBase(mesh, shader, camera)
-        , color_(color)
+    SolidColoredLight(const EntityPropertyColor& color, const MeshBase& mesh, const std::shared_ptr<ShaderProgram>& shader)
+      : LightModelBase(mesh, shader), color_(color)
     {
     }
 

@@ -27,16 +27,8 @@ namespace openGL
 		{
 			CameraBase::initialize_entity_properties();
 			set_position(position);
-			// Initialize the front vector to point towards the camera target
-			front_ = glm::normalize(camera_target - Position->PropertyValue);
-			
-			yaw_ = glm::degrees(atan2(front_.z, front_.x));
-			pitch_ = glm::degrees(asin(front_.y));
-
-			// Calculate the right vector as the cross product of the front vector and the default world up vector
-			right_ = glm::normalize(glm::cross(front_, glm::vec3(0.0f, 1.0f, 0.0f)));
-			// Calculate the up vector as the cross product of the right vector and the front vector
-			up_ = glm::normalize(glm::cross(right_, front_));
+			// Initialize vectors using the camera target
+			LookAt(camera_target);
 
 			if (m_pCore)
 			{
@@ -85,10 +77,9 @@ namespace openGL
 		{
 			// Initialize the front vector to point towards the camera target
 			front_ = glm::normalize(cameraTarget - Position->PropertyValue);
-
+			// Calculate yaw and pitch based on the front vector
 			yaw_ = glm::degrees(atan2(front_.z, front_.x));
 			pitch_ = glm::degrees(asin(front_.y));
-
 			// Calculate the right vector as the cross product of the front vector and the default world up vector
 			right_ = glm::normalize(glm::cross(front_, glm::vec3(0.0f, 1.0f, 0.0f)));
 			// Calculate the up vector as the cross product of the right vector and the front vector
@@ -188,7 +179,7 @@ namespace openGL
 			handle_pitch_offset(eventData);
 			update_camera_vectors();
 
-			return {glm::vec3{0.0f}, framework::ePropertyBehaviorTypeIgnore};
+			return {glm::vec3{eventData.x_pos, eventData.y_pos, 0.0f}, framework::ePropertyBehaviorTypeSet};
 		}
 
 		//---------------------------------------------------------------
@@ -212,7 +203,7 @@ namespace openGL
 		float far_plane_ = 100.0f;
 		float get_aspect_ratio() { return ViewportSize->PropertyValue.x / ViewportSize->PropertyValue.y; }
 
-		virtual glm::mat4 get_projection_matrix()
+		virtual glm::mat4 getProjectionMatrix()
 		{
 			return getProjectionMatrix(get_aspect_ratio(), near_plane_, far_plane_);
 		}

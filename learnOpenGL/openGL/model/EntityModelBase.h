@@ -10,9 +10,8 @@ namespace openGL
     public EntityBase
   {
   public:
-    EntityModelBase(const MeshBase& mesh, const std::shared_ptr<ShaderProgram>& shader_program,
-                    const std::shared_ptr<CameraBase>& camera)
-      : ModelBase(mesh, shader_program, camera)
+    EntityModelBase(const MeshBase& mesh, const std::shared_ptr<ShaderProgram>& shader_program)
+      : ModelBase(mesh, shader_program)
     {
     }
 

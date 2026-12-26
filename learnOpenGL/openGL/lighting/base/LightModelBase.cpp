@@ -1,11 +1,14 @@
 #include "LightModelBase.h"
 
+#include <glm/gtc/matrix_transform.hpp>
+
 namespace openGL
 {
-  LightModelBase::LightModelBase(
+	class CameraBase;
+
+	LightModelBase::LightModelBase(
     const MeshBase& mesh,
-    const std::shared_ptr<ShaderProgram>& shader,
-    const std::shared_ptr<CameraBase>& camera) : ModelBase(mesh, shader, camera)
+    const std::shared_ptr<ShaderProgram>& shader) : ModelBase(mesh, shader)
   {
   }
 

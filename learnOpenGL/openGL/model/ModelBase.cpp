@@ -1,10 +1,11 @@
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/quaternion.hpp>
+
 #include "ModelBase.h"
 
 namespace openGL
 {
-  ModelBase::ModelBase(MeshBase mesh, const std::shared_ptr<ShaderProgram>& shader_program, const std::shared_ptr<CameraBase>& camera) :
-    shader_program_(shader_program),
-    camera_(camera)
+  ModelBase::ModelBase(MeshBase mesh, const std::shared_ptr<ShaderProgram>& shader_program) : shader_program_(shader_program)
   {
     Mesh = mesh;
   }
@@ -22,7 +23,7 @@ namespace openGL
     }
   }
 
-  void ModelBase::renderModel()
+  void ModelBase::renderModel(const glm::mat4& viewMatrix, const glm::mat4& projectionMatrix)
   {
     shader_program_->use();
     if (shader_program_->OnRender)
@@ -32,18 +33,12 @@ namespace openGL
 
     // Generate an identity matrix
     glm::mat4 trans = this->calculate_translation();
-    // view
-    glm::mat4 view = glm::mat4(1.0f);
-    view = glm::translate(view, glm::vec3(0.0f, 0.0f, -3.0f)); // Move the camera back
-    view = camera_ ? camera_->getViewMatrix() : view;
-
     // projection
     glm::mat4 projection = glm::perspective(glm::radians(45.0f), 800.0f / 600.0f, 0.1f, 100.0f);
-    projection = camera_ ? camera_->get_projection_matrix() : projection;
 
     shader_program_->set_mat4("transform", trans);
-    shader_program_->set_mat4("view", view);
-    shader_program_->set_mat4("projection", projection);
+    shader_program_->set_mat4("view", viewMatrix);
+    shader_program_->set_mat4("projection", projectionMatrix);
 
     int textureCnt = 0;
     for (const auto& texture : textures_)

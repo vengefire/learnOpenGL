@@ -1,6 +1,7 @@
 #include "OpenGLCore.h"
 
 #include "../model/ModelBase.h"
+#include "../camera/CameraBase.h"
 
 namespace openGL
 {
@@ -156,7 +157,7 @@ namespace openGL
 		toggleCursorCaptureMode();
 	}
 
-	void OpenGLCore::run() const
+	void OpenGLCore::run(std::shared_ptr<CameraBase> camera) const
 	{
 		double lastFrame = 0.0f;
 		while (!glfwWindowShouldClose(pWindow_.get()))
@@ -174,7 +175,7 @@ namespace openGL
 			// Render your models here
 			for (const auto model : models_)
 			{
-				model->renderModel();
+				model->renderModel(camera->getViewMatrix(), camera->getProjectionMatrix());
 			}
 			glfwSwapBuffers(pWindow_.get());
 			glfwPollEvents();

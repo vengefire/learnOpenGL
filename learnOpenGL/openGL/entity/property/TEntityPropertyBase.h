@@ -18,13 +18,7 @@ namespace openGL
     using BehaviorData = framework::tPropertyBehaviorData<Property>;
     using EventBehaviorBase = framework::EventBehaviorBase;
 
-    TEntityPropertyBase() : Property()
-    {
-    }
-
-    TEntityPropertyBase(const std::shared_ptr<framework::PropertyHostBase>& p_property_host,
-                        const TEntityProperty& property_value)
-      : framework::TPropertyBase<TEntityProperty>(p_property_host, property_value)
+	TEntityPropertyBase() : Property()
     {
     }
 

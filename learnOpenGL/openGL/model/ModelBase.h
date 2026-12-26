@@ -1,7 +1,6 @@
 #pragma once
 #include <memory>
 
-#include "../camera/CameraBase.h"
 #include "../shaders/ShaderProgram.h"
 #include "../mesh/base/MeshBase.h"
 #include "../textures/TextureBase.h"
@@ -12,17 +11,14 @@ namespace openGL
   {
   public:
     ModelBase() = default;
-    ModelBase(MeshBase mesh, const std::shared_ptr<ShaderProgram>& shader_program,
-              const std::shared_ptr<CameraBase>& camera);
-
-    void renderModel();
+    ModelBase(MeshBase mesh, const std::shared_ptr<ShaderProgram>& shader_program);
+    void renderModel(const glm::mat4& viewMatrix, const glm::mat4& projectionMatrix);
 
   protected:
     virtual ~ModelBase();
 
     unsigned int vao_id_ = 0, vbo_id_ = 0, ebo_id_ = 0;
     std::shared_ptr<ShaderProgram> shader_program_;
-    std::shared_ptr<CameraBase> camera_;
     MeshBase mesh_;
     std::vector<std::shared_ptr<TextureBase>> textures_;
 
@@ -51,18 +47,6 @@ namespace openGL
     }
 
     __declspec(property(get = shader_program, put = set_shader_program)) std::shared_ptr<ShaderProgram> ModelShaderProgram;
-
-    [[nodiscard]] std::shared_ptr<CameraBase> camera1() const
-    {
-      return camera_;
-    }
-
-    void set_camera(const std::shared_ptr<CameraBase>& camera)
-    {
-      camera_ = camera;
-    }
-
-    __declspec(property(get = camera1, put = set_camera)) std::shared_ptr<CameraBase> Camera;
 
   private:
     void initialize_buffers();
