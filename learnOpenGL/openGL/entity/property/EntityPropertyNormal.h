@@ -4,7 +4,7 @@
 
 #include "TEntityPropertyBase.h"
 
-namespace openGL
+namespace scene
 {
   class EntityPropertyNormal : public TEntityPropertyBase<glm::vec3>
   {

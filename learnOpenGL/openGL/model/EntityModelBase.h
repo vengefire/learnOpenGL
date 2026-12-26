@@ -3,7 +3,7 @@
 #include "../entity/EntityBase.h"
 #include "../../framework/property/TPropertyBase.h"
 
-namespace openGL
+namespace scene
 {
   class EntityModelBase :
     public ModelBase,

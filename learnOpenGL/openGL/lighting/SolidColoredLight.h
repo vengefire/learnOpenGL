@@ -2,7 +2,7 @@
 #include "../entity/property/EntityPropertyColor.h"
 #include "base/LightModelBase.h"
 
-namespace openGL
+namespace scene
 {
   class SolidColoredLight :
     public LightModelBase

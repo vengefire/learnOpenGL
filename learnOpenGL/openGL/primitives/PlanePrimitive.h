@@ -1,7 +1,7 @@
 #pragma once
 #include "TypedPrimitiveBase.h"
 
-namespace openGL
+namespace scene
 {
   class PlanePrimitive : public SegmentedTypedPrimitiveBase<PlanePrimitive>
   {

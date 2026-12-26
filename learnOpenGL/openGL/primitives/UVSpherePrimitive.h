@@ -3,7 +3,7 @@
 
 #include "PrimitiveBase.h"
 
-namespace openGL
+namespace scene
 {
   class UVSpherePrimitive :
     public SegmentedTypedPrimitiveBase<UVSpherePrimitive>

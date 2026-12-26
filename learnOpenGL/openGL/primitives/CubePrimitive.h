@@ -5,7 +5,7 @@
 
 #include "TypedPrimitiveBase.h"
 
-namespace openGL
+namespace scene
 {
   class CubePrimitive :
     public TypedPrimitiveBase<CubePrimitive>

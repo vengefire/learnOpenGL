@@ -4,7 +4,7 @@
 #include <glm/detail/type_vec2.hpp>
 #include "../../../learnOpenGL/learnOpenGL/framework/property/TPropertyBase.h"
 
-namespace openGL
+namespace scene
 {
   class VertexBasePropertyTexelCoordinates :
     public framework::TPropertyBase<glm::vec2>

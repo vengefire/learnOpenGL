@@ -2,7 +2,7 @@
 #include "../mesh/base/MeshBase.h"
 #include "../entity/property/EntityPropertyDimensions.h"
 
-namespace openGL
+namespace scene
 {
   class PrimitiveBase
   {

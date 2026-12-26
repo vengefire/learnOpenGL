@@ -1,7 +1,7 @@
 #include "config.h"
 #include "openGL/shaders/ShaderProgram.h"
 #include "openGL/core/OpenGLCore.h"
-#include "openGL/camera/CameraBase.h"
+#include "scene/camera/base/CameraBase.h"
 
 #include "stb_image_impl.h"
 #include "openGL/lighting/SolidColoredLight.h"
@@ -13,7 +13,7 @@ int main()
 {
   try
   {
-    auto pCore = std::make_shared<openGL::OpenGLCore>(3, 3);
+    auto pCore = std::make_shared<scene::OpenGLCore>(3, 3);
     pCore->createWindow(800, 600, "Learn OpenGL");
 
     auto inputEvent = pCore->get_process_input_event();
@@ -21,56 +21,56 @@ int main()
     auto mouseInputEvent = pCore->get_mouse_input_event();
 
     // Setup the camera
-    auto camera = openGL::CameraBase::Create(0, "Main Camera", pCore, glm::vec3(2.0f, 2.0f, -7.0f), glm::vec3(0.0f, 0.0f, 0.0f));
+    auto camera = scene::CameraBase::Create(0, "Main Camera", pCore, glm::vec3(2.0f, 2.0f, -7.0f), glm::vec3(0.0f, 0.0f, 0.0f));
 
     // Default shader program for coloured vertices
-    auto defaultColouredVertexShader = std::make_shared<openGL::ShaderProgram>("Default Coloured Shader");
+    auto defaultColouredVertexShader = std::make_shared<scene::ShaderProgram>("Default Coloured Shader");
     defaultColouredVertexShader->load_shader_from_file("./res/shaders/shader.vs", GL_VERTEX_SHADER);
     defaultColouredVertexShader->load_shader_from_file("./res/shaders/shader.fs", GL_FRAGMENT_SHADER);
     defaultColouredVertexShader->linkProgram();
 
     // Texture shader program for textured vertices
-    auto texturedVertexShader = std::make_shared<openGL::ShaderProgram>("Textured Shader Program");
+    auto texturedVertexShader = std::make_shared<scene::ShaderProgram>("Textured Shader Program");
     texturedVertexShader->load_shader_from_file("./res/shaders/texturedshader.vs", GL_VERTEX_SHADER);
     texturedVertexShader->load_shader_from_file("./res/shaders/texturedshader.fs", GL_FRAGMENT_SHADER);
     texturedVertexShader->linkProgram();
 
     // Default shader program for coloured vertices
     // First setup the simple colored light...
-    auto lightedColouredVertexShader = std::make_shared<openGL::ShaderProgram>("Lighted Coloured Shader");
+    auto lightedColouredVertexShader = std::make_shared<scene::ShaderProgram>("Lighted Coloured Shader");
     lightedColouredVertexShader->load_shader_from_file("./res/shaders/colored_normals_shader.vs", GL_VERTEX_SHADER);
     lightedColouredVertexShader->load_shader_from_file("./res/shaders/light-shader.fs", GL_FRAGMENT_SHADER);
     lightedColouredVertexShader->linkProgram();
 
     // A couple test models using the factories...
-    auto generate_model = [camera](const std::shared_ptr<openGL::ShaderProgram>& shader,
-                                   openGL::PrimitiveFactory::EPrimitiveType primitive_type,
+    auto generate_model = [camera](const std::shared_ptr<scene::ShaderProgram>& shader,
+                                   scene::PrimitiveFactory::EPrimitiveType primitive_type,
                                    glm::vec3 dimensions, glm::vec4 default_color = glm::vec4(0.5f))
     {
-      auto primitive = openGL::PrimitiveFactory::create_primitive(primitive_type, dimensions);
+      auto primitive = scene::PrimitiveFactory::create_primitive(primitive_type, dimensions);
       primitive->Mesh.DefaultColor = default_color; // Set the default color for the primitive
-      return std::make_shared<openGL::EntityModelBase>(primitive->Mesh, shader);
+      return std::make_shared<scene::EntityModelBase>(primitive->Mesh, shader);
     };
 
-    auto generate_segmented_model = [camera](const std::shared_ptr<openGL::ShaderProgram>& shader,
-                                             openGL::PrimitiveFactory::ESegmentedPrimitiveType
+    auto generate_segmented_model = [camera](const std::shared_ptr<scene::ShaderProgram>& shader,
+                                             scene::PrimitiveFactory::ESegmentedPrimitiveType
                                              primitive_type,
                                              glm::vec3 dimensions, glm::vec3 segments,
                                              glm::vec4 default_color = glm::vec4(0.5f))
     {
-      auto primitive = openGL::PrimitiveFactory::create_segmented_primitive(
+      auto primitive = scene::PrimitiveFactory::create_segmented_primitive(
         primitive_type, dimensions, segments);
       primitive->Mesh.DefaultColor = default_color; // Set the default color for the primitive
-      return std::make_shared<openGL::EntityModelBase>(primitive->Mesh, shader);
+      return std::make_shared<scene::EntityModelBase>(primitive->Mesh, shader);
     };
 
     auto grid_model = generate_segmented_model(defaultColouredVertexShader,
-                                               openGL::PrimitiveFactory::GridLines,
+                                               scene::PrimitiveFactory::GridLines,
                                                glm::vec3(10.0f, 10.0f, 10.0f), glm::vec3(11.0f, 11.0f, 11.0f),
                                                glm::vec4(0.0f));
 
     auto circle_model = generate_segmented_model(lightedColouredVertexShader,
-                                                 openGL::PrimitiveFactory::Circle, glm::vec3(1.0f),
+                                                 scene::PrimitiveFactory::Circle, glm::vec3(1.0f),
                                                  glm::vec3(32, 0, 0), glm::vec4(0.1f, 0.2, 0.3, 1.0));
     *circle_model->Position = glm::vec3(-2.0f, 2.0f, -1.0f);
     *circle_model->Orientation = glm::vec3(10.0f, 45.0f, 0.0f);
@@ -78,33 +78,33 @@ int main()
     
 
     auto plane_model = generate_segmented_model(lightedColouredVertexShader,
-                                                openGL::PrimitiveFactory::Plane,
+                                                scene::PrimitiveFactory::Plane,
                                                 glm::vec3(2.0f, 2.0f, 0.0f), glm::vec3(1, 1, 0), glm::vec4(0.5f, 0.2, 0.7, 1.0));
     *plane_model->Position = glm::vec3(0.0f, -2.0f, 0.0f);
     *plane_model->Orientation = glm::vec3(90.0f, 0.0f, 0.0f);
     
 
-    auto triangle_Model = generate_model(lightedColouredVertexShader, openGL::PrimitiveFactory::Triangle,
+    auto triangle_Model = generate_model(lightedColouredVertexShader, scene::PrimitiveFactory::Triangle,
                                          glm::vec3(1.0f), glm::vec4(0.8f, 0.1, 0.1, 1.0));
     *triangle_Model->Position = glm::vec3(-2.0f, 2.0f, -4.0f);
     
 
-    auto cube_model = generate_model(lightedColouredVertexShader, openGL::PrimitiveFactory::Cube, glm::vec3(1.0f), glm::vec4(1.0f, 0.1, 0.1, 1.0));
+    auto cube_model = generate_model(lightedColouredVertexShader, scene::PrimitiveFactory::Cube, glm::vec3(1.0f), glm::vec4(1.0f, 0.1, 0.1, 1.0));
     cube_model->set_texture_from_file("./res/textures/container.jpg");
     cube_model->set_texture_from_file("./res/textures/awesomeface.jpg");
     *cube_model->Orientation = glm::vec3(12.0f, 12.0f, 12.0f);
     
 
     auto sphere_model = generate_segmented_model(defaultColouredVertexShader,
-                                                 openGL::PrimitiveFactory::UVSphere, glm::vec3(1.0f),
+                                                 scene::PrimitiveFactory::UVSphere, glm::vec3(1.0f),
                                                  glm::vec3(16, 12, 0), glm::vec4(1.0f, 1.0, 1.0, 1.0));
 
-    auto solidColoredLight = std::make_shared<openGL::SolidColoredLight>(glm::vec4(0.75f), sphere_model->Mesh, defaultColouredVertexShader);
+    auto solidColoredLight = std::make_shared<scene::SolidColoredLight>(glm::vec4(0.75f), sphere_model->Mesh, defaultColouredVertexShader);
     *solidColoredLight->Position += glm::vec3(2.0f, 2.0f, -3.0f);
     *solidColoredLight->Scale = glm::vec3(0.7f);
 
     auto sphere_model2 = generate_segmented_model(lightedColouredVertexShader,
-      openGL::PrimitiveFactory::UVSphere, glm::vec3(1.0f),
+      scene::PrimitiveFactory::UVSphere, glm::vec3(1.0f),
       glm::vec3(16, 16, 0), glm::vec4(0.753, 0.753, 0.753, 1.0f));
     *sphere_model2->Position += glm::vec3(0.0f, 1.75f, -0.5f);
     *sphere_model2->Scale = glm::vec3(0.75f);
@@ -119,7 +119,7 @@ int main()
 
     //camera->set_position(glm::vec3(0.0f, 2.0f, 5.0f)); // Set the camera position
 
-    lightedColouredVertexShader->OnRender = [solidColoredLight, camera, sphere_model](std::shared_ptr<openGL::ShaderProgram> shader)
+    lightedColouredVertexShader->OnRender = [solidColoredLight, camera, sphere_model](std::shared_ptr<scene::ShaderProgram> shader)
       {
         float x = solidColoredLight->Position->PropertyValue.x + 0.001f * sin(glfwGetTime());
         float y = solidColoredLight->Position->PropertyValue.y + 0.001f * cos(glfwGetTime());

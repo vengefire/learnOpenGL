@@ -8,7 +8,7 @@
 #include "../../framework/property/TPropertyHostBase.h"
 #include "../entity/property/TEntityPropertyBase.h"
 
-namespace openGL
+namespace scene
 {
   class EntityBase : public framework::TPropertyHostBase<EntityBase>
   {

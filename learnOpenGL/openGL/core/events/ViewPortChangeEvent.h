@@ -3,7 +3,7 @@
 
 #include "../../../framework/events/TEventBase.h"
 
-namespace openGL
+namespace scene
 {
   class ViewPortChangeEventData : public framework::EventDataBase
   {

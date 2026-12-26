@@ -2,7 +2,7 @@
 
 #include "../../config.h"
 
-namespace openGL
+namespace scene
 {
   class TextureBase
   {

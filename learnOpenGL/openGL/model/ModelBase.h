@@ -5,7 +5,7 @@
 #include "../mesh/base/MeshBase.h"
 #include "../textures/TextureBase.h"
 
-namespace openGL
+namespace scene
 {
   class ModelBase
   {

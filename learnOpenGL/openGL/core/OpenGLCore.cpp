@@ -1,9 +1,9 @@
 #include "OpenGLCore.h"
 
 #include "../model/ModelBase.h"
-#include "../camera/CameraBase.h"
+#include "../../scene/camera/base/CameraBase.h"
 
-namespace openGL
+namespace scene
 {
 	void OpenGLCore::handle_event(std::shared_ptr<ViewPortChangeEventData> pEventData)
 	{

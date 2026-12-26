@@ -4,7 +4,7 @@
 #include "../../../framework/events/TEventBase.h"
 #include "../../../framework/events/EventDataBase.h"
 
-namespace openGL
+namespace scene
 {
   class ProcessInputEventData : public framework::EventDataBase
   {

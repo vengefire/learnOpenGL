@@ -1,6 +1,6 @@
 #include "Shader.h"
 
-namespace openGL
+namespace scene
 {
   Shader::Shader(GLenum shader_Type) : shader_type_(shader_Type)
   {

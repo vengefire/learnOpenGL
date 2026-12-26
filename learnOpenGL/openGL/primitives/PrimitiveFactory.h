@@ -8,7 +8,7 @@
 #include "UVSpherePrimitive.h"
 #include "../entity/property/EntityPropertyDimensions.h"
 
-namespace openGL
+namespace scene
 {
   class PrimitiveFactory
   {

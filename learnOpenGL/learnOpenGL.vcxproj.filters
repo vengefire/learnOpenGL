@@ -83,9 +83,6 @@
     <ClInclude Include="framework\events\TEventSubscriberBase.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="openGL\camera\CameraBase.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="openGL\primitives\PlanePrimitive.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -222,6 +219,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="openGL\lighting\base\LightModelBase.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\camera\base\CameraBase.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

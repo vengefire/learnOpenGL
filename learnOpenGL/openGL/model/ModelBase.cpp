@@ -3,7 +3,7 @@
 
 #include "ModelBase.h"
 
-namespace openGL
+namespace scene
 {
   ModelBase::ModelBase(MeshBase mesh, const std::shared_ptr<ShaderProgram>& shader_program) : shader_program_(shader_program)
   {

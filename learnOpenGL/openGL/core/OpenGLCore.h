@@ -9,13 +9,13 @@
 #include "events/ViewPortChangeEvent.h"
 
 
-namespace openGL
+namespace scene
 {
 	class CameraBase;
 	class ModelBase;
 }
 
-namespace openGL
+namespace scene
 {
 	class OpenGLCore
 		: public framework::EventPublisher,

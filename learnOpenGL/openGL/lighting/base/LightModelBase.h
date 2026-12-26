@@ -2,7 +2,7 @@
 #include "LightBase.h"
 #include "../../model/ModelBase.h"
 
-namespace openGL
+namespace scene
 {
   class LightModelBase :
       public LightBase,

@@ -2,7 +2,7 @@
 #include <vector>
 #include "VertexBase.h"
 
-namespace openGL
+namespace scene
 {
   class MeshBase
   {

@@ -1,7 +1,7 @@
 #pragma once
 #include "../../entity/EntityBase.h"
 
-namespace openGL
+namespace scene
 {
   class LightBase : public EntityBase
   {

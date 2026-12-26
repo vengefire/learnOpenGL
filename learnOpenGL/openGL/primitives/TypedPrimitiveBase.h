@@ -5,7 +5,7 @@
 #include "../learnOpenGL/openGL/mesh/base/VertexBase.h"
 #include "../mesh/base/MeshBase.h"
 
-namespace openGL
+namespace scene
 {
   template <class TDerived>
   class TypedPrimitiveBase : public PrimitiveBase

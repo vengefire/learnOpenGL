@@ -9,7 +9,7 @@
 #include "../../entity/property/EntityPropertyPosition.h"
 #include "property/VertexBasePropertyTexelCoordinates.h"
 
-namespace openGL
+namespace scene
 {
   class VertexBase
   {

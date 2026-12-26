@@ -6,13 +6,13 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/quaternion.hpp>
 
-#include "../core/OpenGLCore.h"
-#include "../entity/EntityBase.h"
-#include "../core/events/ProcessInputEvent.h"
-#include "../core/events/FrameRenderEvent.h"
-#include "../core/events/MouseInputEvent.h"
+#include "../../../openGL/core/OpenGLCore.h"
+#include "../../../openGL/entity/EntityBase.h"
+#include "../../../openGL/core/events/ProcessInputEvent.h"
+#include "../../../openGL/core/events/FrameRenderEvent.h"
+#include "../../../openGL/core/events/MouseInputEvent.h"
 
-namespace openGL
+namespace scene
 {
 	class CameraBase : public EntityBase
 	{

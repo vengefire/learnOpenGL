@@ -7,7 +7,7 @@
 #include "../../config.h"
 #include "Shader.h"
 
-namespace openGL
+namespace scene
 {
   class ShaderProgram
   {

@@ -1,7 +1,7 @@
 #pragma once
 #include "TypedPrimitiveBase.h"
 
-namespace openGL
+namespace scene
 {
   template <class TDerived>
   class SegmentedTypedPrimitiveBase : public TypedPrimitiveBase<TDerived>

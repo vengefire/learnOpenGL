@@ -2,7 +2,7 @@
 #include "SegmentedTypedPrimitiveBase.h"
 #include "TypedPrimitiveBase.h"
 
-namespace openGL
+namespace scene
 {
   class CirclePrimitive : public SegmentedTypedPrimitiveBase<CirclePrimitive>
   {

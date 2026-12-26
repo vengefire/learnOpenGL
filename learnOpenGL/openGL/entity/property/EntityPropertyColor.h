@@ -3,7 +3,7 @@
 
 #include "TEntityPropertyBase.h"
 
-namespace openGL
+namespace scene
 {
   class EntityPropertyColor :
     public TEntityPropertyBase<glm::vec4>

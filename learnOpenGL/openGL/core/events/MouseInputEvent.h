@@ -1,7 +1,7 @@
 #pragma once
 #include "../../../framework/events/TEventBase.h"
 
-namespace openGL
+namespace scene
 {
   class MouseInputEventData : public framework::EventDataBase
   {
