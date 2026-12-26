@@ -7,7 +7,7 @@
 #include <glm/gtc/quaternion.hpp>
 
 #include "../../../openGL/core/OpenGLCore.h"
-#include "../../../openGL/entity/EntityBase.h"
+#include "../../entity/EntityBase.h"
 #include "../../../openGL/core/events/ProcessInputEvent.h"
 #include "../../../openGL/core/events/FrameRenderEvent.h"
 #include "../../../openGL/core/events/MouseInputEvent.h"
@@ -26,7 +26,7 @@ namespace scene
 			: EntityBase(id, name), m_pCore(pCore), first_mouse_(true)
 		{
 			CameraBase::initialize_entity_properties();
-			set_position(position);
+			Position()->PropertyValue = position;
 			// Initialize vectors using the camera target
 			LookAt(camera_target);
 
@@ -41,7 +41,7 @@ namespace scene
 					});
 
 				auto inputEvent = m_pCore->get_process_input_event();
-				Position->AddEventBehavior(
+				Position()->AddEventBehavior(
 					inputEvent, [this](const ProcessInputEventData& processInputEventData)
 					{
 						return handleInputEventForPositionProperty(
@@ -56,7 +56,7 @@ namespace scene
 							std::forward<decltype(mouseInputEventData)>(mouseInputEventData));
 					});
 
-				Orientation->AddEventBehavior(
+				Orientation()->AddEventBehavior(
 					mouseEvent, [this](const MouseInputEventData& mouseInputEventData)
 					{
 						return handleInputEventForOrientationProperty(
@@ -76,7 +76,7 @@ namespace scene
 		void LookAt(glm::vec3 cameraTarget)
 		{
 			// Initialize the front vector to point towards the camera target
-			front_ = glm::normalize(cameraTarget - Position->PropertyValue);
+			front_ = glm::normalize(cameraTarget - Position()->PropertyValue);
 			// Calculate yaw and pitch based on the front vector
 			yaw_ = glm::degrees(atan2(front_.z, front_.x));
 			pitch_ = glm::degrees(asin(front_.y));
@@ -119,7 +119,7 @@ namespace scene
 		PropertyBehaviorVec3Data handleInputEventForPositionProperty(
 			const ProcessInputEventData& eventData)
 		{
-			glm::vec3 newPosition = Position->PropertyValue;
+			glm::vec3 newPosition = Position()->PropertyValue;
 			if (enable_camera_movement_z)
 			{
 				if (glfwGetKey(eventData.window, GLFW_KEY_W) == GLFW_PRESS)
@@ -173,7 +173,7 @@ namespace scene
 				// Ignore event with zero position
 			}
 
-			glm::vec3 newOrientation = Orientation->PropertyValue;
+			glm::vec3 newOrientation = Orientation()->PropertyValue;
 
 			handle_yaw_offset(eventData);
 			handle_pitch_offset(eventData);
@@ -196,7 +196,7 @@ namespace scene
 
 		virtual glm::mat4 getViewMatrix()
 		{
-			return glm::lookAt(Position->PropertyValue, Position->PropertyValue + front_, up_);
+			return glm::lookAt(Position()->PropertyValue, Position()->PropertyValue + front_, up_);
 		}
 
 		float near_plane_ = 0.1f;

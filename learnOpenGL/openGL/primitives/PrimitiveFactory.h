@@ -6,7 +6,7 @@
 #include "CubePrimitive.h"
 #include "TrianglePrimitive.h"
 #include "UVSpherePrimitive.h"
-#include "../entity/property/EntityPropertyDimensions.h"
+#include "../../scene/entity/property/EntityPropertyDimensions.h"
 
 namespace scene
 {

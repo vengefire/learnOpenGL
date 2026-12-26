@@ -10,7 +10,6 @@ namespace framework
   {
   public:
     PropertyBase() = default;
-
     PropertyBase(const std::shared_ptr<PropertyHostBase>& p_property_host) : _pPropertyHost(p_property_host)
     {
     }

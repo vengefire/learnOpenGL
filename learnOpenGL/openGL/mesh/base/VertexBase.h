@@ -4,9 +4,9 @@
 #include <glm/vec2.hpp>
 #include <glm/detail/type_vec4.hpp>
 
-#include "../../entity/property/EntityPropertyColor.h"
-#include "../../entity/property/EntityPropertyNormal.h"
-#include "../../entity/property/EntityPropertyPosition.h"
+#include "../../../scene/entity/property/EntityPropertyColor.h"
+#include "../../../scene/entity/property/EntityPropertyNormal.h"
+#include "../../../scene/entity/property/EntityPropertyPosition.h"
 #include "property/VertexBasePropertyTexelCoordinates.h"
 
 namespace scene

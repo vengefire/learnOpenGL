@@ -104,31 +104,10 @@
     <ClInclude Include="openGL\primitives\UVSpherePrimitive.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="openGL\entity\property\EntityPropertyPosition.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="openGL\entity\property\EntityPropertyOrientation.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="openGL\entity\property\EntityPropertyScale.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="openGL\entity\property\TEntityPropertyBase.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="openGL\entity\property\EntityPropertyDimensions.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="openGL\mesh\base\MeshBase.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="openGL\mesh\base\VertexBase.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="openGL\entity\property\EntityPropertyColor.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="openGL\entity\property\EntityPropertyNormal.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="openGL\mesh\base\property\VertexBasePropertyTexelCoordinates.h">
@@ -153,15 +132,6 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="openGL\lighting\base\LightBase.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="openGL\entity\EntityBase.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="openGL\entity\property\EntityPropertyName.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="openGL\entity\property\EntityPropertyId.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="openGL\lighting\SolidColoredLight.h">
@@ -222,6 +192,36 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="scene\camera\base\CameraBase.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\entity\property\EntityPropertyId.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\entity\property\EntityPropertyName.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\entity\property\EntityPropertyNormal.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\entity\property\EntityPropertyColor.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\entity\property\EntityPropertyDimensions.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\entity\property\TEntityPropertyBase.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\entity\property\EntityPropertyScale.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\entity\property\EntityPropertyOrientation.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\entity\property\EntityPropertyPosition.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\entity\EntityBase.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
