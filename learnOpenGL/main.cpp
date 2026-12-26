@@ -21,7 +21,7 @@ int main()
     auto mouseInputEvent = pCore->get_mouse_input_event();
 
     // Setup the camera
-    auto camera = openGL::CameraBase::Create(0, "Main Camera", pCore, glm::vec3(0.0f), glm::vec3(0.0f, 0.0f, 0.04));
+    auto camera = openGL::CameraBase::Create(0, "Main Camera", pCore, glm::vec3(2.0f, 2.0f, -7.0f), glm::vec3(0.0f, 0.0f, 0.0f));
 
     // Default shader program for coloured vertices
     auto defaultColouredVertexShader = std::make_shared<openGL::ShaderProgram>("Default Coloured Shader");
@@ -99,9 +99,9 @@ int main()
                                                  openGL::PrimitiveFactory::UVSphere, glm::vec3(1.0f),
                                                  glm::vec3(16, 12, 0), glm::vec4(1.0f, 1.0, 1.0, 1.0));
 
-    auto solidColoredLight = std::make_shared<openGL::SolidColoredLight>(glm::vec4(1.0f), sphere_model->Mesh, defaultColouredVertexShader, camera);
+    auto solidColoredLight = std::make_shared<openGL::SolidColoredLight>(glm::vec4(0.75f), sphere_model->Mesh, defaultColouredVertexShader, camera);
     *solidColoredLight->Position += glm::vec3(2.0f, 2.0f, -3.0f);
-    *solidColoredLight->Scale = glm::vec3(0.5f);
+    *solidColoredLight->Scale = glm::vec3(0.7f);
 
     auto sphere_model2 = generate_segmented_model(lightedColouredVertexShader,
       openGL::PrimitiveFactory::UVSphere, glm::vec3(1.0f),
@@ -117,7 +117,7 @@ int main()
     pCore->addModel(solidColoredLight);
     pCore->addModel(sphere_model2);
 
-    camera->set_position(glm::vec3(0.0f, 2.0f, 5.0f)); // Set the camera position
+    //camera->set_position(glm::vec3(0.0f, 2.0f, 5.0f)); // Set the camera position
 
     lightedColouredVertexShader->OnRender = [solidColoredLight, camera, sphere_model](std::shared_ptr<openGL::ShaderProgram> shader)
       {
@@ -133,6 +133,7 @@ int main()
         shader->set_float("diffuseLightStrength", 0.25f);
         shader->set_float("specularStrength", 0.7f);
         shader->set_int("specularFocus", 32);
+        //camera->LookAt(*solidColoredLight->Position);
       };
 
     cube_model->Orientation->AddEventBehavior(
@@ -142,6 +143,9 @@ int main()
 
     pCore->enable_depth_testing();
     //pCore->toggleWireFrameMode();
+
+    auto camera_focal_point = sphere_model2->Position->PropertyValue;
+    camera->LookAt(camera_focal_point);
 
     pCore->run();
 

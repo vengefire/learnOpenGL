@@ -27,8 +27,12 @@ namespace openGL
 		{
 			CameraBase::initialize_entity_properties();
 			set_position(position);
-			// Initialize the front vector to point in the negative z direction
-			front_ = glm::normalize(Position->PropertyValue - camera_target);
+			// Initialize the front vector to point towards the camera target
+			front_ = glm::normalize(camera_target - Position->PropertyValue);
+			
+			yaw_ = glm::degrees(atan2(front_.z, front_.x));
+			pitch_ = glm::degrees(asin(front_.y));
+
 			// Calculate the right vector as the cross product of the front vector and the default world up vector
 			right_ = glm::normalize(glm::cross(front_, glm::vec3(0.0f, 1.0f, 0.0f)));
 			// Calculate the up vector as the cross product of the right vector and the front vector
@@ -75,6 +79,20 @@ namespace openGL
 							std::forward<decltype(viewPortChangeEventData)>(viewPortChangeEventData));
 					});
 			}
+		}
+
+		void LookAt(glm::vec3 cameraTarget)
+		{
+			// Initialize the front vector to point towards the camera target
+			front_ = glm::normalize(cameraTarget - Position->PropertyValue);
+
+			yaw_ = glm::degrees(atan2(front_.z, front_.x));
+			pitch_ = glm::degrees(asin(front_.y));
+
+			// Calculate the right vector as the cross product of the front vector and the default world up vector
+			right_ = glm::normalize(glm::cross(front_, glm::vec3(0.0f, 1.0f, 0.0f)));
+			// Calculate the up vector as the cross product of the right vector and the front vector
+			up_ = glm::normalize(glm::cross(right_, front_));
 		}
 
 		//---------------------------------------------------------------
@@ -149,8 +167,7 @@ namespace openGL
 			return {EntityProperty3Vec(newPosition), framework::ePropertyBehaviorTypeSet};
 		}
 
-		PropertyBehaviorVec3Data handleInputEventForOrientationProperty(
-			const MouseInputEventData& eventData)
+		PropertyBehaviorVec3Data handleInputEventForOrientationProperty(const MouseInputEventData& eventData)
 		{
 			if (first_mouse_)
 			{
@@ -285,6 +302,7 @@ namespace openGL
 		bool first_mouse_ = true;
 		// Properties
 	public:
+
 		[[nodiscard]] std::shared_ptr<EntityPropertyFloat> camera_speed() const
 		{
 			return std::static_pointer_cast<EntityPropertyFloat>(_properties.at("CameraSpeed"));
