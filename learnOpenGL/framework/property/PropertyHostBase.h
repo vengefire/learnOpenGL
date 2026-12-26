@@ -21,6 +21,9 @@ namespace framework
 	{
 	public:
 		virtual ~PropertyHostBase() = default;
+
+		virtual void initialize_properties() = 0;
+
 		template <typename T>
 		[[nodiscard]] PropertyProxy<T> get_property(const std::string& name) const
 		{

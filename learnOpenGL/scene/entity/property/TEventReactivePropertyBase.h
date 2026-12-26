@@ -9,7 +9,7 @@
 namespace scene
 {
   template <class TEntityProperty>
-  class TEntityPropertyBase :
+  class TEventReactivePropertyBase :
     public framework::TPropertyBase<TEntityProperty>
   {
   public:
@@ -18,41 +18,41 @@ namespace scene
     using BehaviorData = framework::tPropertyBehaviorData<Property>;
     using EventBehaviorBase = framework::EventBehaviorBase;
 
-	TEntityPropertyBase() : Property()
+	TEventReactivePropertyBase() : Property()
     {
     }
 
-    TEntityPropertyBase(const TEntityProperty& property_value)
+    TEventReactivePropertyBase(const TEntityProperty& property_value)
       : Property(property_value),
         _pDefaultPropertyBehavior(std::make_shared<PropertyBehavior>(property_value, this))
     {
     }
 
-    TEntityPropertyBase(const TEntityProperty& property_value, const std::optional<TEntityProperty>& min_value,
+    TEventReactivePropertyBase(const TEntityProperty& property_value, const std::optional<TEntityProperty>& min_value,
                         const std::optional<TEntityProperty>& max_value)
       : framework::TPropertyBase<TEntityProperty>(property_value, min_value, max_value),
         _pDefaultPropertyBehavior(std::make_shared<PropertyBehavior>(property_value, this))
     {
     }
 
-    TEntityPropertyBase(const TEntityProperty& property_value, const std::optional<TEntityProperty>& default_value)
+    TEventReactivePropertyBase(const TEntityProperty& property_value, const std::optional<TEntityProperty>& default_value)
       : framework::TPropertyBase<TEntityProperty>(property_value, default_value),
         _pDefaultPropertyBehavior(std::make_shared<PropertyBehavior>(property_value, this))
     {
     }
 
-    TEntityPropertyBase(const TEntityPropertyBase& other)
+    TEventReactivePropertyBase(const TEventReactivePropertyBase& other)
       : framework::TPropertyBase<TEntityProperty>(other)
     {
     }
 
-    TEntityPropertyBase(TEntityPropertyBase&& other) noexcept
+    TEventReactivePropertyBase(TEventReactivePropertyBase&& other) noexcept
         : framework::TPropertyBase<TEntityProperty>(std::move(other)),
         _pDefaultPropertyBehavior(std::make_shared<PropertyBehavior>(this->property_value_, this))
     {
     }
 
-    TEntityPropertyBase& operator=(const TEntityPropertyBase& other)
+    TEventReactivePropertyBase& operator=(const TEventReactivePropertyBase& other)
     {
       if (this == &other)
         return *this;
@@ -60,7 +60,7 @@ namespace scene
       return *this;
     }
 
-    TEntityPropertyBase& operator=(TEntityPropertyBase&& other) noexcept
+    TEventReactivePropertyBase& operator=(TEventReactivePropertyBase&& other) noexcept
     {
       if (this == &other)
         return *this;

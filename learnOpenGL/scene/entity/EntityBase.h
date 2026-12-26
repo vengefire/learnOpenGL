@@ -3,7 +3,7 @@
 #include <glm/glm.hpp>
 
 #include "../../framework/property/TPropertyHostBase.h"
-#include "../entity/property/TEntityPropertyBase.h"
+#include "../entity/property/TEventReactivePropertyBase.h"
 
 namespace scene
 {
@@ -11,25 +11,25 @@ namespace scene
 	{
 	public:
 		using PropertyString = framework::TPropertyBase<std::string>;
-		using EntityPropertyFloat = TEntityPropertyBase<float>;
-		using EntityProperty2Vec = TEntityPropertyBase<glm::vec2>;
-		using EntityProperty3Vec = TEntityPropertyBase<glm::vec3>;
-		using EntityProperty4Vec = TEntityPropertyBase<glm::vec4>;
-		using EntityPropertyInt = TEntityPropertyBase<int>;
-		using EntityPropertyBool = TEntityPropertyBase<bool>;
+		using EntityPropertyFloat = TEventReactivePropertyBase<float>;
+		using EntityProperty2Vec = TEventReactivePropertyBase<glm::vec2>;
+		using EntityProperty3Vec = TEventReactivePropertyBase<glm::vec3>;
+		using EntityProperty4Vec = TEventReactivePropertyBase<glm::vec4>;
+		using EntityPropertyInt = TEventReactivePropertyBase<int>;
+		using EntityPropertyBool = TEventReactivePropertyBase<bool>;
 
 	protected:
 		EntityBase()
 		{
-			EntityBase::initialize_entity_properties();
+			EntityBase::initialize_properties();
 		}
 
 		EntityBase(int id, std::string name)
 		{
-			EntityBase::initialize_entity_properties();
+			EntityBase::initialize_properties();
 		}
 
-		virtual void initialize_entity_properties()
+		virtual void initialize_properties()
 		{
 			_properties = {
 				{"Id", std::make_shared<EntityPropertyInt>(0)},

@@ -1,16 +1,16 @@
 #pragma once
 #include <glm/detail/type_vec.hpp>
 
-#include "TEntityPropertyBase.h"
+#include "TEventReactivePropertyBase.h"
 
 namespace scene
 {
   class EntityPropertyColor :
-    public TEntityPropertyBase<glm::vec4>
+    public TEventReactivePropertyBase<glm::vec4>
   {
   public:
     EntityPropertyColor() = default;
-    EntityPropertyColor(const glm::vec4& color) : TEntityPropertyBase(color)
+    EntityPropertyColor(const glm::vec4& color) : TEventReactivePropertyBase(color)
     {
     }
 

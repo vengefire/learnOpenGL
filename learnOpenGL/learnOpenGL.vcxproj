@@ -190,7 +190,7 @@
     <ClInclude Include="scene\entity\property\EntityPropertyOrientation.h" />
     <ClInclude Include="scene\entity\property\EntityPropertyPosition.h" />
     <ClInclude Include="scene\entity\property\EntityPropertyScale.h" />
-    <ClInclude Include="scene\entity\property\TEntityPropertyBase.h" />
+    <ClInclude Include="scene\entity\property\TEventReactivePropertyBase.h" />
     <ClInclude Include="stb_image_impl.h" />
     <ClInclude Include="openGL\textures\TextureBase.h" />
     <ClInclude Include="framework\events\TEventBase.h" />
@@ -199,6 +199,7 @@
     <ClInclude Include="openGL\primitives\UVSpherePrimitive.h" />
     <ClInclude Include="openGL\mesh\base\VertexBase.h" />
     <ClInclude Include="framework\behavior\event\property\TEventPropertyBehavior.h" />
+    <ClInclude Include="scene\entity\Transform.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="res\shaders\colored_normals_shader.vs">

@@ -1,16 +1,16 @@
 #pragma once
 #include <glm/detail/type_vec.hpp>
 #include <glm/detail/type_vec3.hpp>
-#include "TEntityPropertyBase.h"
+#include "TEventReactivePropertyBase.h"
 
 namespace scene
 {
-  class EntityPropertyDimensions : public TEntityPropertyBase<glm::vec3>
+  class EntityPropertyDimensions : public TEventReactivePropertyBase<glm::vec3>
   {
   public:
     EntityPropertyDimensions() = default;
     EntityPropertyDimensions(const glm::vec3& dimensions)
-      : TEntityPropertyBase(dimensions)
+      : TEventReactivePropertyBase(dimensions)
     {
     }
 

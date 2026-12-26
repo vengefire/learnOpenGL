@@ -2,16 +2,16 @@
 #include <glm/detail/type_vec.hpp>
 #include <glm/vec3.hpp>
 
-#include "TEntityPropertyBase.h"
+#include "TEventReactivePropertyBase.h"
 
 namespace scene
 {
-  class EntityPropertyNormal : public TEntityPropertyBase<glm::vec3>
+  class EntityPropertyNormal : public TEventReactivePropertyBase<glm::vec3>
   {
   public:
     EntityPropertyNormal() = default;
     EntityPropertyNormal(const glm::vec3& property_value)
-      : TEntityPropertyBase(property_value)
+      : TEventReactivePropertyBase(property_value)
     {
     }
 

@@ -32,7 +32,7 @@ namespace scene
 		           glm::vec3 camera_target)
 			: EntityBase(id, name), m_pCore(pCore), first_mouse_(true)
 		{
-			CameraBase::initialize_entity_properties();
+			CameraBase::initialize_properties();
 			Position()->PropertyValue = position;
 			// Initialize vectors using the camera target
 			LookAt(camera_target);
@@ -280,7 +280,7 @@ namespace scene
 		EntityPropertyBool m_mouse_capture_lmb = false;
 		std::shared_ptr<OpenGLCore> m_pCore;
 
-		void initialize_entity_properties() override
+		void initialize_properties() override
 		{
 			this->add_property<EntityPropertyFloat>("CameraSpeed", 0.05f);
 			this->add_property<EntityPropertyFloat>("CameraZoom", EntityPropertyFloat(45.0f, 1.0f, 70.0f));

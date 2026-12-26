@@ -209,7 +209,7 @@
     <ClInclude Include="scene\entity\property\EntityPropertyDimensions.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="scene\entity\property\TEntityPropertyBase.h">
+    <ClInclude Include="scene\entity\property\TEventReactivePropertyBase.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="scene\entity\property\EntityPropertyScale.h">
@@ -222,6 +222,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="scene\entity\EntityBase.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\entity\Transform.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

@@ -1,7 +1,7 @@
 #pragma once
 #include <glm/detail/type_vec.hpp>
 #include <glm/detail/type_vec3.hpp>
-#include "TEntityPropertyBase.h"
+#include "TEventReactivePropertyBase.h"
 
 namespace openGL
 {
