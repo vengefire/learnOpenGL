@@ -16,13 +16,20 @@ namespace scene
 {
 	class CameraBase : public EntityBase
 	{
+		// Properties...
+	public:
+		[[nodiscard]] auto CameraSpeed() const { return get_property<EntityPropertyFloat>("CameraSpeed"); }
+		[[nodiscard]] auto CameraZoom() const { return get_property<EntityPropertyFloat>("CameraZoom"); }
+		[[nodiscard]] auto ViewportSize() const { return get_property<EntityProperty2Vec>("ViewportSize"); }
+
 	protected:
 		CameraBase() : first_mouse_(true)
 		{
 		}
 
 	public:
-		CameraBase(int id, std::string name, const std::shared_ptr<OpenGLCore>& pCore, glm::vec3 position, glm::vec3 camera_target)
+		CameraBase(int id, std::string name, const std::shared_ptr<OpenGLCore>& pCore, glm::vec3 position,
+		           glm::vec3 camera_target)
 			: EntityBase(id, name), m_pCore(pCore), first_mouse_(true)
 		{
 			CameraBase::initialize_entity_properties();
@@ -33,7 +40,7 @@ namespace scene
 			if (m_pCore)
 			{
 				auto renderEvent = m_pCore->get_render_event();
-                  CameraSpeed->AddEventBehavior(
+				CameraSpeed()->AddEventBehavior(
 					renderEvent, [this](const FrameRenderEventData& frameRenderEventData)
 					{
 						return handleRenderEventForCameraSpeedProperty(
@@ -49,7 +56,7 @@ namespace scene
 					});
 
 				auto mouseEvent = m_pCore->get_mouse_input_event();
-				CameraZoom->AddEventBehavior(
+				CameraZoom()->AddEventBehavior(
 					mouseEvent, [this](const MouseInputEventData& mouseInputEventData)
 					{
 						return handleInputEventForCameraZoom(
@@ -63,7 +70,7 @@ namespace scene
 							std::forward<decltype(mouseInputEventData)>(mouseInputEventData));
 					});
 
-				ViewportSize->AddEventBehavior(
+				ViewportSize()->AddEventBehavior(
 					m_pCore->get_event<ViewPortChangeEvent>(),
 					[this](const ViewPortChangeEventData& viewPortChangeEventData)
 					{
@@ -124,11 +131,11 @@ namespace scene
 			{
 				if (glfwGetKey(eventData.window, GLFW_KEY_W) == GLFW_PRESS)
 				{
-					newPosition += front_ * CameraSpeed->PropertyValue;
+					newPosition += front_ * CameraSpeed()->PropertyValue;
 				}
 				else if (glfwGetKey(eventData.window, GLFW_KEY_S) == GLFW_PRESS)
 				{
-					newPosition -= front_ * CameraSpeed->PropertyValue;
+					newPosition -= front_ * CameraSpeed()->PropertyValue;
 				}
 			}
 
@@ -136,11 +143,11 @@ namespace scene
 			{
 				if (glfwGetKey(eventData.window, GLFW_KEY_A) == GLFW_PRESS)
 				{
-					newPosition -= right_ * CameraSpeed->PropertyValue;
+					newPosition -= right_ * CameraSpeed()->PropertyValue;
 				}
 				else if (glfwGetKey(eventData.window, GLFW_KEY_D) == GLFW_PRESS)
 				{
-					newPosition += right_ * CameraSpeed->PropertyValue;
+					newPosition += right_ * CameraSpeed()->PropertyValue;
 				}
 			}
 
@@ -148,11 +155,11 @@ namespace scene
 			{
 				if (glfwGetKey(eventData.window, GLFW_KEY_R) == GLFW_PRESS)
 				{
-					newPosition -= glm::normalize(glm::cross(front_, right_)) * CameraSpeed->PropertyValue;
+					newPosition -= glm::normalize(glm::cross(front_, right_)) * CameraSpeed()->PropertyValue;
 				}
 				else if (glfwGetKey(eventData.window, GLFW_KEY_F) == GLFW_PRESS)
 				{
-					newPosition += glm::normalize(glm::cross(front_, right_)) * CameraSpeed->PropertyValue;
+					newPosition += glm::normalize(glm::cross(front_, right_)) * CameraSpeed()->PropertyValue;
 				}
 			}
 			return {EntityProperty3Vec(newPosition), framework::ePropertyBehaviorTypeSet};
@@ -201,7 +208,7 @@ namespace scene
 
 		float near_plane_ = 0.1f;
 		float far_plane_ = 100.0f;
-		float get_aspect_ratio() { return ViewportSize->PropertyValue.x / ViewportSize->PropertyValue.y; }
+		float get_aspect_ratio() { return ViewportSize()->PropertyValue.x / ViewportSize()->PropertyValue.y; }
 
 		virtual glm::mat4 getProjectionMatrix()
 		{
@@ -210,7 +217,7 @@ namespace scene
 
 		virtual glm::mat4 getProjectionMatrix(float aspect_ratio, float near_plane, float far_plane)
 		{
-			return glm::perspective(glm::radians(CameraZoom->PropertyValue), aspect_ratio, near_plane, far_plane);
+			return glm::perspective(glm::radians(CameraZoom()->PropertyValue), aspect_ratio, near_plane, far_plane);
 			//return glm::ortho(-5.0f,5.0f,-5 / get_aspect_ratio(),5 / get_aspect_ratio(), -10.0f, 10.0f);
 		}
 
@@ -292,44 +299,5 @@ namespace scene
 		float roll_ = 0.0f; // Roll
 		bool first_mouse_ = true;
 		// Properties
-	public:
-
-		[[nodiscard]] std::shared_ptr<EntityPropertyFloat> camera_speed() const
-		{
-			return std::static_pointer_cast<EntityPropertyFloat>(_properties.at("CameraSpeed"));
-		}
-
-		void set_camera_speed(const float& speed)
-		{
-			*camera_speed() = speed;
-		}
-
-		__declspec(property(get = camera_speed, put = set_camera_speed)) std::shared_ptr<EntityPropertyFloat>
-		CameraSpeed;
-
-		[[nodiscard]] std::shared_ptr<EntityPropertyFloat> camera_zoom() const
-		{
-			return std::static_pointer_cast<EntityPropertyFloat>(_properties.at("CameraZoom"));
-		}
-
-		void set_camera_zoom(const float& zoom)
-		{
-			*camera_zoom() = zoom;
-		}
-
-		__declspec(property(get = camera_zoom, put = set_camera_zoom)) std::shared_ptr<EntityPropertyFloat> CameraZoom;
-
-		[[nodiscard]] std::shared_ptr<EntityProperty2Vec> viewport_size() const
-		{
-			return std::static_pointer_cast<EntityProperty2Vec>(_properties.at("ViewportSize"));
-		}
-
-		void set_viewport_size(const glm::vec2& size)
-		{
-			*viewport_size() = size;
-		}
-
-		__declspec(property(get = viewport_size, put = set_viewport_size)) std::shared_ptr<EntityProperty2Vec>
-		ViewportSize;
 	};
 }
