@@ -165,9 +165,8 @@ namespace openGL
 			double deltaTime = currentFrame - lastFrame;
 			lastFrame = currentFrame;
 
-			emit_event<ProcessInputEvent>();
-			emit_event<FrameRenderEvent>(
-				std::make_shared<FrameRenderEventData>(deltaTime, lastFrame));
+			emit_event<ProcessInputEvent>(std::make_shared<ProcessInputEventData>(this->pWindow_.get(), deltaTime));
+			emit_event<FrameRenderEvent>(std::make_shared<FrameRenderEventData>(deltaTime, lastFrame));
 
 			glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
 			//glClearColor(0.0f, 0.0f, 0.0f, 1.0f);

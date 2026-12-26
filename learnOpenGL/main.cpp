@@ -133,7 +133,7 @@ int main()
         shader->set_float("diffuseLightStrength", 0.25f);
         shader->set_float("specularStrength", 0.7f);
         shader->set_int("specularFocus", 32);
-        //camera->LookAt(*solidColoredLight->Position);
+        camera->LookAt(*solidColoredLight->Position);
       };
 
     cube_model->Orientation->AddEventBehavior(

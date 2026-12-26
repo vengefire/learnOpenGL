@@ -22,10 +22,7 @@ namespace openGL
   {
   public:
     ProcessInputEvent(GLFWwindow* window, float deltaTime)
-      : TEventBase<ProcessInputEventData>("ProcessInputEvent",
-                                          std::make_unique<ProcessInputEventData>(ProcessInputEventData{
-                                            window, deltaTime
-                                          }))
+      : TEventBase<ProcessInputEventData>("ProcessInputEvent")
     {
     }
 
