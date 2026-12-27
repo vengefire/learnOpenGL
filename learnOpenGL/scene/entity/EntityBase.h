@@ -23,11 +23,11 @@ namespace scene
 		virtual void initialize_properties()
 		{
 			_properties = {
-				{"Id", std::make_shared<EventPropertyInt>(0)},
+				{"Id", std::make_shared<framework::EventPropertyInt>(0)},
 				{"Name", std::make_shared<framework::PropertyString>("N/A")},
-				{"Position", std::make_shared<EventProperty3Vec>(glm::vec3(0.0f, 0.0f, 0.0f))},
-				{"Orientation", std::make_shared<EventProperty3Vec>(glm::vec3(0.0f, 0.0f, 0.0f))},
-				{"Scale", std::make_shared<EventProperty3Vec>(glm::vec3(1.0f, 1.0f, 1.0f))}
+				{"Position", std::make_shared<framework::EventProperty3Vec>(glm::vec3(0.0f, 0.0f, 0.0f))},
+				{"Orientation", std::make_shared<framework::EventProperty3Vec>(glm::vec3(0.0f, 0.0f, 0.0f))},
+				{"Scale", std::make_shared<framework::EventProperty3Vec>(glm::vec3(1.0f, 1.0f, 1.0f))}
 			};
 		}
 
@@ -35,11 +35,11 @@ namespace scene
 
 	public:
 		auto Id() const {
-			return get_property<EventPropertyInt>("Id");
+			return get_property<framework::EventPropertyInt>("Id");
 		}
 
 		auto Orientation() const {
-			return get_property<EventProperty3Vec>("Orientation");
+			return get_property<framework::EventProperty3Vec>("Orientation");
 		}
 
 		auto Name() const {
@@ -47,11 +47,11 @@ namespace scene
 		}
 
 		auto Position() const {
-			return get_property<EventProperty3Vec>("Position");
+			return get_property<framework::EventProperty3Vec>("Position");
 		}
 
 		auto Scale() const {
-			return get_property<EventProperty3Vec>("Scale");
+			return get_property<framework::EventProperty3Vec>("Scale");
 		}
 	};
 }

@@ -5,13 +5,13 @@
 
 namespace scene
 {
-	class PropertyOrientation : public TEventReactivePropertyBase<glm::vec3>
+	class PropertyOrientation : public framework::TEventReactivePropertyBase<glm::vec3>
 	{
 	public:
 		PropertyOrientation() = default;
 
 		PropertyOrientation(const glm::vec3& orientation)
-			: TEventReactivePropertyBase(orientation)
+			: framework::TEventReactivePropertyBase<glm::vec3>(orientation)
 		{
 		}
 

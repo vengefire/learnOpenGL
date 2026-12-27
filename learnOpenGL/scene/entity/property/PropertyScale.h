@@ -6,13 +6,13 @@
 
 namespace scene
 {
-	class PropertyScale : public TEventReactivePropertyBase<glm::vec3>
+	class PropertyScale : public framework::TEventReactivePropertyBase<glm::vec3>
 	{
 	public:
 		PropertyScale() = default;
 
 		PropertyScale(const glm::vec3& scale)
-			: TEventReactivePropertyBase<glm::vec3>(scale)
+			: framework::TEventReactivePropertyBase<glm::vec3>(scale)
 		{
 		}
 	};

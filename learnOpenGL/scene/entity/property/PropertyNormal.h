@@ -6,13 +6,13 @@
 
 namespace scene
 {
-	class PropertyNormal : public TEventReactivePropertyBase<glm::vec3>
+	class PropertyNormal : public framework::TEventReactivePropertyBase<glm::vec3>
 	{
 	public:
 		PropertyNormal() = default;
 
 		PropertyNormal(const glm::vec3& property_value)
-			: TEventReactivePropertyBase(property_value)
+			: framework::TEventReactivePropertyBase<glm::vec3>(property_value)
 		{
 		}
 

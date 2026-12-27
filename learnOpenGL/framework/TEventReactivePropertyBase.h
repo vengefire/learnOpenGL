@@ -6,7 +6,7 @@
 #include "../../learnOpenGL/framework/behavior/event/base/EventBehaviorBase.h"
 #include "../../learnOpenGL/framework/behavior/event/base/TEventBehaviorBase.h"
 
-namespace scene
+namespace framework
 {
   template <class TEntityProperty>
   class TEventReactivePropertyBase :

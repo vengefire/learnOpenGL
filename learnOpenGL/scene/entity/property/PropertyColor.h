@@ -6,11 +6,11 @@
 namespace scene
 {
   class PropertyColor :
-    public TEventReactivePropertyBase<glm::vec4>
+    public framework::TEventReactivePropertyBase<glm::vec4>
   {
   public:
     PropertyColor() = default;
-    PropertyColor(const glm::vec4& color) : TEventReactivePropertyBase(color)
+    PropertyColor(const glm::vec4& color) : framework::TEventReactivePropertyBase<glm::vec4>(color)
     {
     }
 

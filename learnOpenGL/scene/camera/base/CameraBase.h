@@ -18,9 +18,9 @@ namespace scene
 	{
 		// Properties...
 	public:
-		[[nodiscard]] auto CameraSpeed() const { return get_property<EventPropertyFloat>("CameraSpeed"); }
-		[[nodiscard]] auto CameraZoom() const { return get_property<EventPropertyFloat>("CameraZoom"); }
-		[[nodiscard]] auto ViewportSize() const { return get_property<EventProperty2Vec>("ViewportSize"); }
+		[[nodiscard]] auto CameraSpeed() const { return get_property<framework::EventPropertyFloat>("CameraSpeed"); }
+		[[nodiscard]] auto CameraZoom() const { return get_property<framework::EventPropertyFloat>("CameraZoom"); }
+		[[nodiscard]] auto ViewportSize() const { return get_property<framework::EventProperty2Vec>("ViewportSize"); }
 
 	protected:
 		CameraBase() : first_mouse_(true)
@@ -162,7 +162,7 @@ namespace scene
 					newPosition += glm::normalize(glm::cross(front_, right_)) * CameraSpeed()->PropertyValue;
 				}
 			}
-			return {EventProperty3Vec(newPosition), framework::ePropertyBehaviorTypeSet};
+			return {framework::EventProperty3Vec(newPosition), framework::ePropertyBehaviorTypeSet};
 		}
 
 		PropertyBehaviorVec3Data handleInputEventForOrientationProperty(const MouseInputEventData& eventData)
@@ -276,18 +276,18 @@ namespace scene
 		glm::vec3 up_;
 
 		//float camera_zoom_ = 45.0f;  // Default "zoom" level for the camera, aka field of view (FOV)
-		EventPropertyBool m_mouse_capture_rmb = false;
-		EventPropertyBool m_mouse_capture_lmb = false;
+		framework::EventPropertyBool m_mouse_capture_rmb = false;
+		framework::EventPropertyBool m_mouse_capture_lmb = false;
 		std::shared_ptr<OpenGLCore> m_pCore;
 
 		void initialize_properties() override
 		{
-			this->add_property<EventPropertyFloat>("CameraSpeed", 0.05f);
-			this->add_property<EventPropertyFloat>("CameraZoom", EventPropertyFloat(45.0f, 1.0f, 70.0f));
-			this->add_property<EventProperty2Vec>("ViewportSize",
-			                                       EventProperty2Vec(glm::vec2(800.0f, 600.0f),
-			                                                          glm::vec2(320.0f, 240.0f),
-			                                                          glm::vec2(3840.0f, 2160.0f)));
+			this->add_property<framework::EventPropertyFloat>("CameraSpeed", 0.05f);
+			this->add_property<framework::EventPropertyFloat>("CameraZoom", framework::EventPropertyFloat(45.0f, 1.0f, 70.0f));
+			this->add_property<framework::EventProperty2Vec>("ViewportSize",
+			                                                 framework::EventProperty2Vec(glm::vec2(800.0f, 600.0f),
+			                                                                              glm::vec2(320.0f, 240.0f),
+			                                                                              glm::vec2(3840.0f, 2160.0f)));
 		}
 
 		float yaw_sensitivity_ = 0.1f;
