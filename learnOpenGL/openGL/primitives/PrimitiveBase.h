@@ -1,6 +1,6 @@
 #pragma once
 #include "../mesh/base/MeshBase.h"
-#include "../../scene/entity/property/PropertyDimensions.h"
+#include "../../scene/object/property/PropertyDimensions.h"
 
 namespace scene
 {

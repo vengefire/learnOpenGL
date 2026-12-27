@@ -7,7 +7,7 @@
 #include <glm/gtc/quaternion.hpp>
 
 #include "../../../openGL/core/OpenGLCore.h"
-#include "../../entity/EntityBase.h"
+#include "../../object/EntityBase.h"
 #include "../../../openGL/core/events/ProcessInputEvent.h"
 #include "../../../openGL/core/events/FrameRenderEvent.h"
 #include "../../../openGL/core/events/MouseInputEvent.h"

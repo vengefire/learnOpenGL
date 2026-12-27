@@ -1,6 +1,6 @@
 #pragma once
 #include "ModelBase.h"
-#include "../../scene/entity/EntityBase.h"
+#include "../../scene/object/EntityBase.h"
 #include "../../framework/property/TPropertyBase.h"
 
 namespace scene

@@ -137,7 +137,6 @@
     <ClCompile Include="openGL\shaders\Shader.cpp" />
     <ClCompile Include="openGL\shaders\ShaderProgram.cpp" />
     <ClCompile Include="openGL\textures\TextureBase.cpp" />
-    <ClCompile Include="scene\entity\property\collections\ObjectProperties.h" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\dep\stb\stb_image.h" />
@@ -183,16 +182,17 @@
     <ClInclude Include="openGL\primitives\SegmentedTypedPrimitiveBase.h" />
     <ClInclude Include="openGL\lighting\SolidColoredLight.h" />
     <ClInclude Include="scene\camera\base\CameraBase.h" />
-    <ClInclude Include="scene\entity\EntityBase.h" />
-    <ClInclude Include="scene\entity\property\collections\TransformProperties.h" />
-    <ClInclude Include="scene\entity\property\PropertyColor.h" />
-    <ClInclude Include="scene\entity\property\PropertyDimensions.h" />
-    <ClInclude Include="scene\entity\property\PropertyId.h" />
-    <ClInclude Include="scene\entity\property\PropertyName.h" />
-    <ClInclude Include="scene\entity\property\PropertyNormal.h" />
-    <ClInclude Include="scene\entity\property\PropertyOrientation.h" />
-    <ClInclude Include="scene\entity\property\PropertyPosition.h" />
-    <ClInclude Include="scene\entity\property\PropertyScale.h" />
+    <ClInclude Include="scene\object\EntityBase.h" />
+    <ClInclude Include="scene\object\property\collections\ObjectProperties.h" />
+    <ClInclude Include="scene\object\property\collections\TransformProperties.h" />
+    <ClInclude Include="scene\object\property\PropertyColor.h" />
+    <ClInclude Include="scene\object\property\PropertyDimensions.h" />
+    <ClInclude Include="scene\object\property\PropertyId.h" />
+    <ClInclude Include="scene\object\property\PropertyName.h" />
+    <ClInclude Include="scene\object\property\PropertyNormal.h" />
+    <ClInclude Include="scene\object\property\PropertyOrientation.h" />
+    <ClInclude Include="scene\object\property\PropertyPosition.h" />
+    <ClInclude Include="scene\object\property\PropertyScale.h" />
     <ClInclude Include="stb_image_impl.h" />
     <ClInclude Include="openGL\textures\TextureBase.h" />
     <ClInclude Include="framework\events\TEventBase.h" />

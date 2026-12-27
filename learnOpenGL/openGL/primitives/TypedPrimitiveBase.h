@@ -1,7 +1,7 @@
 #pragma once
 
 #include "PrimitiveBase.h"
-#include "../../scene/entity/property/PropertyDimensions.h"
+#include "../../scene/object/property/PropertyDimensions.h"
 #include "../learnOpenGL/openGL/mesh/base/VertexBase.h"
 #include "../mesh/base/MeshBase.h"
 

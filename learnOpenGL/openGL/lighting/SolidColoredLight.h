@@ -1,5 +1,5 @@
 #pragma once
-#include "../../scene/entity/property/PropertyColor.h"
+#include "../../scene/object/property/PropertyColor.h"
 #include "base/LightModelBase.h"
 
 namespace scene

@@ -1,5 +1,5 @@
 #pragma once
-#include "../../../scene/entity/EntityBase.h"
+#include "../../../scene/object/EntityBase.h"
 
 namespace scene
 {
