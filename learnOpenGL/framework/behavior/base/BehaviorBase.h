@@ -6,7 +6,7 @@
 
 namespace framework
 {
-  // Base class for property behaviors
+  // Base class for behaviors
   class BehaviorBase
   {
   public:
