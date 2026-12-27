@@ -6,8 +6,8 @@ namespace scene
   class PlanePrimitive : public SegmentedTypedPrimitiveBase<PlanePrimitive>
   {
   public:
-    PlanePrimitive(const EntityPropertyDimensions& dimensions,
-      const EntityPropertyDimensions& segments)
+    PlanePrimitive(const PropertyDimensions& dimensions,
+      const PropertyDimensions& segments)
       : SegmentedTypedPrimitiveBase<PlanePrimitive>(dimensions, segments)
     {
     }

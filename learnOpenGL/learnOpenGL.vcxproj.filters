@@ -194,31 +194,31 @@
     <ClInclude Include="scene\camera\base\CameraBase.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="scene\entity\property\EntityPropertyId.h">
+    <ClInclude Include="scene\entity\property\PropertyId.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="scene\entity\property\EntityPropertyName.h">
+    <ClInclude Include="scene\entity\property\PropertyName.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="scene\entity\property\EntityPropertyNormal.h">
+    <ClInclude Include="scene\entity\property\PropertyNormal.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="scene\entity\property\EntityPropertyColor.h">
+    <ClInclude Include="scene\entity\property\PropertyColor.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="scene\entity\property\EntityPropertyDimensions.h">
+    <ClInclude Include="scene\entity\property\PropertyDimensions.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="scene\entity\property\TEventReactivePropertyBase.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="scene\entity\property\EntityPropertyScale.h">
+    <ClInclude Include="scene\entity\property\PropertyScale.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="scene\entity\property\EntityPropertyOrientation.h">
+    <ClInclude Include="scene\entity\property\PropertyOrientation.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="scene\entity\property\EntityPropertyPosition.h">
+    <ClInclude Include="scene\entity\property\PropertyPosition.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="scene\entity\EntityBase.h">

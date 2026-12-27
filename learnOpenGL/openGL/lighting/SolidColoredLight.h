@@ -1,5 +1,5 @@
 #pragma once
-#include "../../scene/entity/property/EntityPropertyColor.h"
+#include "../../scene/entity/property/PropertyColor.h"
 #include "base/LightModelBase.h"
 
 namespace scene
@@ -8,7 +8,7 @@ namespace scene
     public LightModelBase
   {
   public:
-    SolidColoredLight(const EntityPropertyColor& color, const MeshBase& mesh, const std::shared_ptr<ShaderProgram>& shader)
+    SolidColoredLight(const PropertyColor& color, const MeshBase& mesh, const std::shared_ptr<ShaderProgram>& shader)
       : LightModelBase(mesh, shader), color_(color)
     {
     }
@@ -18,20 +18,20 @@ namespace scene
   protected:
     glm::mat4 calculate_translation() override;
 
-    EntityPropertyColor color_{ glm::vec4(1.0f, 1.0f, 1.0f, 1.0f) };
+    PropertyColor color_{ glm::vec4(1.0f, 1.0f, 1.0f, 1.0f) };
 
   public:
-    [[nodiscard]] EntityPropertyColor color() const
+    [[nodiscard]] PropertyColor color() const
     {
       return color_;
     }
 
-    void set_color(const EntityPropertyColor& color)
+    void set_color(const PropertyColor& color)
     {
       color_ = color;
     }
 
-    __declspec(property(get = color, put = set_color)) EntityPropertyColor Color;
+    __declspec(property(get = color, put = set_color)) PropertyColor Color;
   };
 
   inline glm::mat4 SolidColoredLight::calculate_translation()

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "PrimitiveBase.h"
-#include "../../scene/entity/property/EntityPropertyDimensions.h"
+#include "../../scene/entity/property/PropertyDimensions.h"
 #include "../learnOpenGL/openGL/mesh/base/VertexBase.h"
 #include "../mesh/base/MeshBase.h"
 
@@ -11,7 +11,7 @@ namespace scene
   class TypedPrimitiveBase : public PrimitiveBase
   {
   public:
-    TypedPrimitiveBase(const EntityPropertyDimensions& dimensions)
+    TypedPrimitiveBase(const PropertyDimensions& dimensions)
       : PrimitiveBase(dimensions)
     {
     }

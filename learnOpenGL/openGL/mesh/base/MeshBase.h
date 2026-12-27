@@ -70,7 +70,7 @@ namespace scene
   protected:
     std::vector<VertexBase> vertices_;
     std::vector<unsigned int> indices_;
-    EntityPropertyColor default_color_;
+    PropertyColor default_color_;
     bool draw_lines_ = false; // Flag to indicate if the mesh should be drawn as lines
 
   public:
@@ -110,17 +110,17 @@ namespace scene
 
     __declspec(property(get = indices, put = set_indices)) std::vector<unsigned int> Indices;
 
-    [[nodiscard]] EntityPropertyColor default_color() const
+    [[nodiscard]] PropertyColor default_color() const
     {
       return default_color_;
     }
 
-    void set_default_color(const EntityPropertyColor& default_color)
+    void set_default_color(const PropertyColor& default_color)
     {
       default_color_ = default_color;
     }
 
-    __declspec(property(get = default_color, put = set_default_color)) EntityPropertyColor
+    __declspec(property(get = default_color, put = set_default_color)) PropertyColor
     DefaultColor;
   };
 }

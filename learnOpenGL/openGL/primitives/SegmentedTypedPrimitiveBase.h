@@ -7,26 +7,26 @@ namespace scene
   class SegmentedTypedPrimitiveBase : public TypedPrimitiveBase<TDerived>
   {
   public:
-    SegmentedTypedPrimitiveBase(const EntityPropertyDimensions& dimensions,
-                                const EntityPropertyDimensions& segments)
+    SegmentedTypedPrimitiveBase(const PropertyDimensions& dimensions,
+                                const PropertyDimensions& segments)
       : TypedPrimitiveBase<TDerived>(dimensions)
     {
       Segments = segments;
     }
 
   protected:
-    EntityPropertyDimensions segments_;
+    PropertyDimensions segments_;
 
-    [[nodiscard]] EntityPropertyDimensions segments() const
+    [[nodiscard]] PropertyDimensions segments() const
     {
       return segments_;
     }
 
-    void set_segments(const EntityPropertyDimensions& segments)
+    void set_segments(const PropertyDimensions& segments)
     {
       segments_ = segments;
     }
 
-    __declspec(property(get = segments, put = set_segments)) EntityPropertyDimensions Segments;
+    __declspec(property(get = segments, put = set_segments)) PropertyDimensions Segments;
   };
 }

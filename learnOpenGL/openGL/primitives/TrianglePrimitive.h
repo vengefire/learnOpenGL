@@ -7,7 +7,7 @@ namespace scene
     public TypedPrimitiveBase<TrianglePrimitive>
   {
   public:
-    TrianglePrimitive(EntityPropertyDimensions dimensions)
+    TrianglePrimitive(PropertyDimensions dimensions)
       : TypedPrimitiveBase(dimensions)
     {
     }

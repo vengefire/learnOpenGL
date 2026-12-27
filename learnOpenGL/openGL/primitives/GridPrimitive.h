@@ -7,14 +7,14 @@ namespace scene
   class GridPrimitive : public SegmentedTypedPrimitiveBase<GridPrimitive>
   {
   public:
-    GridPrimitive(const EntityPropertyDimensions& dimensions,
-                  const EntityPropertyDimensions& segments)
+    GridPrimitive(const PropertyDimensions& dimensions,
+                  const PropertyDimensions& segments)
       : SegmentedTypedPrimitiveBase<GridPrimitive>(dimensions, segments)
     {
       centered_ = true;
     }
 
-    GridPrimitive(EntityPropertyDimensions dimensions, float grid_line_spacing)
+    GridPrimitive(PropertyDimensions dimensions, float grid_line_spacing)
       : GridPrimitive(dimensions, glm::vec3(grid_line_spacing, grid_line_spacing, grid_line_spacing))
     {
     }

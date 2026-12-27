@@ -5,12 +5,12 @@
 
 namespace scene
 {
-  class EntityPropertyColor :
+  class PropertyColor :
     public TEventReactivePropertyBase<glm::vec4>
   {
   public:
-    EntityPropertyColor() = default;
-    EntityPropertyColor(const glm::vec4& color) : TEventReactivePropertyBase(color)
+    PropertyColor() = default;
+    PropertyColor(const glm::vec4& color) : TEventReactivePropertyBase(color)
     {
     }
 

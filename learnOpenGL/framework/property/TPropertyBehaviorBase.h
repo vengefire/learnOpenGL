@@ -87,11 +87,11 @@ namespace framework
       *_pProperty -= value.PropertyValue;
     }
 
-    /*virtual void applyProductBehavior(const EntityPropertyOrientation& value)
+    /*virtual void applyProductBehavior(const PropertyOrientation& value)
     {
       _pOrientation_property->PropertyValue *= value.PropertyValue; // Remove the value from the current orientation property
     }
-    virtual void applyDivisionBehavior(const EntityPropertyOrientation& value)
+    virtual void applyDivisionBehavior(const PropertyOrientation& value)
     {
       _pOrientation_property->PropertyValue /= value.PropertyValue; // Remove the value from the current orientation property
     }*/

@@ -7,8 +7,8 @@ namespace scene
   class CirclePrimitive : public SegmentedTypedPrimitiveBase<CirclePrimitive>
   {
   public:
-    CirclePrimitive(const EntityPropertyDimensions& dimensions,
-                    const EntityPropertyDimensions& segments)
+    CirclePrimitive(const PropertyDimensions& dimensions,
+                    const PropertyDimensions& segments)
       : SegmentedTypedPrimitiveBase<CirclePrimitive>(dimensions, segments)
     {
     }

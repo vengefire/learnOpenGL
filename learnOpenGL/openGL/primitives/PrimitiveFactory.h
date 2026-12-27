@@ -6,7 +6,7 @@
 #include "CubePrimitive.h"
 #include "TrianglePrimitive.h"
 #include "UVSpherePrimitive.h"
-#include "../../scene/entity/property/EntityPropertyDimensions.h"
+#include "../../scene/entity/property/PropertyDimensions.h"
 
 namespace scene
 {
@@ -34,7 +34,7 @@ namespace scene
     }
 
     static std::shared_ptr<PrimitiveBase> create_primitive(EPrimitiveType primitive_type,
-                                                           EntityPropertyDimensions dimensions)
+                                                           PropertyDimensions dimensions)
     {
       switch (primitive_type)
       {
@@ -56,9 +56,9 @@ namespace scene
     }
 
     static std::shared_ptr<PrimitiveBase> create_segmented_primitive(ESegmentedPrimitiveType primitive_type,
-                                                                     EntityPropertyDimensions
+                                                                     PropertyDimensions
                                                                      dimensions,
-                                                                     EntityPropertyDimensions
+                                                                     PropertyDimensions
                                                                      segments)
     {
       switch (primitive_type)

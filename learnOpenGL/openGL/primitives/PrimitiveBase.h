@@ -1,13 +1,13 @@
 #pragma once
 #include "../mesh/base/MeshBase.h"
-#include "../../scene/entity/property/EntityPropertyDimensions.h"
+#include "../../scene/entity/property/PropertyDimensions.h"
 
 namespace scene
 {
   class PrimitiveBase
   {
   public:
-    PrimitiveBase(const EntityPropertyDimensions& dimensions) : dimensions_(dimensions)
+    PrimitiveBase(const PropertyDimensions& dimensions) : dimensions_(dimensions)
     {
     }
 
@@ -34,18 +34,18 @@ namespace scene
     __declspec(property(get = mesh, put = set_mesh)) MeshBase Mesh;
 
   protected:
-    EntityPropertyDimensions dimensions_;
+    PropertyDimensions dimensions_;
 
-    [[nodiscard]] EntityPropertyDimensions dimensions() const
+    [[nodiscard]] PropertyDimensions dimensions() const
     {
       return dimensions_;
     }
 
-    void set_dimensions(const EntityPropertyDimensions& dimensions)
+    void set_dimensions(const PropertyDimensions& dimensions)
     {
       dimensions_ = dimensions;
     }
 
-    __declspec(property(get = dimensions, put = set_dimensions)) EntityPropertyDimensions Dimensions;
+    __declspec(property(get = dimensions, put = set_dimensions)) PropertyDimensions Dimensions;
   };
 }

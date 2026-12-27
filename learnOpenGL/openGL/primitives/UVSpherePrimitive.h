@@ -9,8 +9,8 @@ namespace scene
     public SegmentedTypedPrimitiveBase<UVSpherePrimitive>
   {
   public:
-    UVSpherePrimitive(const EntityPropertyDimensions& dimensions,
-      const EntityPropertyDimensions& segments)
+    UVSpherePrimitive(const PropertyDimensions& dimensions,
+      const PropertyDimensions& segments)
       : SegmentedTypedPrimitiveBase<UVSpherePrimitive>(dimensions, segments)
     {
     }

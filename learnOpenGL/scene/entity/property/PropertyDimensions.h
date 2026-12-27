@@ -5,11 +5,11 @@
 
 namespace scene
 {
-  class EntityPropertyDimensions : public TEventReactivePropertyBase<glm::vec3>
+  class PropertyDimensions : public TEventReactivePropertyBase<glm::vec3>
   {
   public:
-    EntityPropertyDimensions() = default;
-    EntityPropertyDimensions(const glm::vec3& dimensions)
+    PropertyDimensions() = default;
+    PropertyDimensions(const glm::vec3& dimensions)
       : TEventReactivePropertyBase(dimensions)
     {
     }

@@ -11,7 +11,7 @@ namespace scene
     public TypedPrimitiveBase<CubePrimitive>
   {
   public:
-    CubePrimitive(EntityPropertyDimensions dimensions) : TypedPrimitiveBase(dimensions)
+    CubePrimitive(PropertyDimensions dimensions) : TypedPrimitiveBase(dimensions)
     {
     }
 
