@@ -183,6 +183,7 @@
     <ClInclude Include="openGL\lighting\SolidColoredLight.h" />
     <ClInclude Include="scene\camera\base\CameraBase.h" />
     <ClInclude Include="scene\object\EntityBase.h" />
+    <ClInclude Include="scene\object\ObjectBase.h" />
     <ClInclude Include="scene\object\property\collections\ObjectProperties.h" />
     <ClInclude Include="scene\object\property\collections\TransformProperties.h" />
     <ClInclude Include="scene\object\property\PropertyColor.h" />

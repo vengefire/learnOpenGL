@@ -22,15 +22,9 @@ namespace framework
 	public:
 		TPropertyBase() = default;
 
-		TPropertyBase(const std::shared_ptr<PropertyHostBase>& p_property_host, const TProperty& property_value)
-			: PropertyBase(p_property_host),
-			  property_value_(property_value)
+		TPropertyBase(const TProperty& property_value) : property_value_(property_value)
 		{
-		}
-
-		TPropertyBase(const TProperty& property_value)
-		{
-			this->PropertyValue = property_value;
+			set_has_value(true);
 		}
 
 		TPropertyBase(const TProperty& property_value, const std::optional<TProperty>& min_value,
@@ -39,12 +33,14 @@ namespace framework
 			  min_value_(min_value),
 			  max_value_(max_value)
 		{
+			set_has_value(true);
 		}
 
 		TPropertyBase(const TProperty& property_value, const std::optional<TProperty>& default_value)
 			: property_value_(property_value),
 			  default_value_(default_value)
 		{
+			set_has_value(true);
 		}
 
 		void checkBounds(TProperty& newValue) requires (Comparable<TProperty>)
@@ -70,7 +66,7 @@ namespace framework
 		{
 			auto newValue = this->PropertyValue + rhs;
 			checkBounds(newValue);
-			this->PropertyValue = newValue;
+			set_property_value(newValue);
 
 			return *this;
 		}
@@ -79,19 +75,24 @@ namespace framework
 		{
 			auto newValue = this->PropertyValue - rhs;
 			checkBounds(newValue);
-			this->PropertyValue = newValue;
+			set_property_value(newValue);
 			return *this;
 		}
 
 		TPropertyBase<TProperty> operator +(const TProperty& rhs) requires (Arithmetic<TProperty>)
 		{
-			this->PropertyValue += rhs;
+			auto newValue = this->PropertyValue + rhs;
+			checkBounds(newValue);
+			set_property_value(newValue);
+
 			return *this;
 		}
 
 		TPropertyBase<TProperty> operator -(const TProperty& rhs) requires (Arithmetic<TProperty>)
 		{
-			this->PropertyValue -= rhs;
+			auto newValue = this->PropertyValue - rhs;
+			checkBounds(newValue);
+			set_property_value(newValue);
 			return *this;
 		}
 
@@ -99,7 +100,7 @@ namespace framework
 		{
 			auto newValue = rhs;
 			checkBounds(newValue);
-			this->PropertyValue = newValue;
+			set_property_value(newValue);
 			return *this;
 		}
 

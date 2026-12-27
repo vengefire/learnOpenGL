@@ -8,6 +8,7 @@
 #include "openGL/model/EntityModelBase.h"
 #include "openGL/model/ModelBase.h"
 #include "openGL/primitives/PrimitiveFactory.h"
+#include "scene/object/ObjectBase.h"
 
 int main()
 {
@@ -145,6 +146,10 @@ int main()
     //pCore->toggleWireFrameMode();
 
     camera->LookAt(sphere_model2->Position()->PropertyValue);
+
+	scene::ObjectBase obj(1, "Test Object");
+	auto objId = *obj.Properties().Id();
+	auto objName = *obj.Properties().Name();
 
     pCore->run(camera);
 

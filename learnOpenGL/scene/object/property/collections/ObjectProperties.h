@@ -10,20 +10,21 @@ namespace scene
 	class ObjectProperties : public framework::TPropertyHostBase<ObjectProperties>
 	{
 	public:
-		ObjectProperties(const unsigned int& id, const std::string& name)
-		{
-			initialize_properties(id, name);
-		}
+		using Base = framework::TPropertyHostBase<ObjectProperties>;
 
-		virtual void initialize_properties() override
-		{
-			throw std::runtime_error("ObjectProperties::initialize_properties() not implemented");
-		}
+		// Constructor forwards args to CRTP hook
+		ObjectProperties(unsigned int id, const std::string& name) : Base(id, name) {}
 
-		void initialize_properties(const unsigned int& id, const std::string& name)
+		virtual ~ObjectProperties() = default;
+
+		// Override with exact signature needed
+		void init_properties(unsigned int id, const std::string& name)
 		{
 			add_property("Id", PropertyId(id));
 			add_property("Name", PropertyName(name));
 		}
+
+		auto Id() const { return get_property<PropertyId>("Id"); }
+		auto Name() const { return get_property<PropertyName>("Name"); }
 	};
 }

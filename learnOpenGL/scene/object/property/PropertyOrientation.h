@@ -23,7 +23,6 @@ namespace scene
 		void set_x_rotation(float x_rotation)
 		{
 			property_value_.x = x_rotation;
-			mark_property_as_set_and_dirty();
 		}
 
 		__declspec(property(get = get_x_rotation, put = get_x_rotation)) float X;
@@ -36,7 +35,6 @@ namespace scene
 		void set_y_rotation(float y_rotation)
 		{
 			property_value_.y = y_rotation;
-			mark_property_as_set_and_dirty();
 		}
 
 		__declspec(property(get = get_y_rotation, put = get_y_rotation)) float Y;
@@ -49,7 +47,6 @@ namespace scene
 		void set_z_rotation(float z_rotation)
 		{
 			property_value_.z = z_rotation;
-			mark_property_as_set_and_dirty();
 		}
 
 		__declspec(property(get = get_z_rotation, put = get_z_rotation)) float Z;
