@@ -71,7 +71,7 @@ int main()
 
     auto circle_model = generate_segmented_model(lightedColouredVertexShader,
                                                  scene::PrimitiveFactory::Circle, glm::vec3(1.0f),
-                                                 glm::vec3(32, 0, 0), glm::vec4(0.1f, 0.2, 0.3, 1.0));
+                                                 glm::vec3(32, 0, 0), glm::vec4(0.1f, 0.2f, 0.3f, 1.0f));
     circle_model->Position() = glm::vec3(-2.0f, 2.0f, -1.0f);
     circle_model->Orientation() = glm::vec3(10.0f, 45.0f, 0.0f);
     circle_model->Scale() = glm::vec3(1.2f);
@@ -79,17 +79,17 @@ int main()
 
     auto plane_model = generate_segmented_model(lightedColouredVertexShader,
                                                 scene::PrimitiveFactory::Plane,
-                                                glm::vec3(2.0f, 2.0f, 0.0f), glm::vec3(1, 1, 0), glm::vec4(0.5f, 0.2, 0.7, 1.0));
+                                                glm::vec3(2.0f, 2.0f, 0.0f), glm::vec3(1, 1, 0), glm::vec4(0.5f, 0.2f, 0.7f, 1.0f));
     plane_model->Position() = glm::vec3(0.0f, -2.0f, 0.0f);
     plane_model->Orientation() = glm::vec3(90.0f, 0.0f, 0.0f);
     
 
     auto triangle_Model = generate_model(lightedColouredVertexShader, scene::PrimitiveFactory::Triangle,
-                                         glm::vec3(1.0f), glm::vec4(0.8f, 0.1, 0.1, 1.0));
+                                         glm::vec3(1.0f), glm::vec4(0.8f, 0.1f, 0.1f, 1.0f));
     triangle_Model->Position() = glm::vec3(-2.0f, 2.0f, -4.0f);
     
 
-    auto cube_model = generate_model(lightedColouredVertexShader, scene::PrimitiveFactory::Cube, glm::vec3(1.0f), glm::vec4(1.0f, 0.1, 0.1, 1.0));
+    auto cube_model = generate_model(lightedColouredVertexShader, scene::PrimitiveFactory::Cube, glm::vec3(1.0f), glm::vec4(1.0f, 0.1f, 0.1f, 1.0f));
     cube_model->set_texture_from_file("./res/textures/container.jpg");
     cube_model->set_texture_from_file("./res/textures/awesomeface.jpg");
     cube_model->Orientation() = glm::vec3(12.0f, 12.0f, 12.0f);
@@ -97,7 +97,7 @@ int main()
 
     auto sphere_model = generate_segmented_model(defaultColouredVertexShader,
                                                  scene::PrimitiveFactory::UVSphere, glm::vec3(1.0f),
-                                                 glm::vec3(16, 12, 0), glm::vec4(1.0f, 1.0, 1.0, 1.0));
+                                                 glm::vec3(16, 12, 0), glm::vec4(1.0f, 1.0f, 1.0f, 1.0f));
 
     auto solidColoredLight = std::make_shared<scene::SolidColoredLight>(glm::vec4(0.75f), sphere_model->Mesh, defaultColouredVertexShader);
     solidColoredLight->Position()->PropertyValue += glm::vec3(2.0f, 2.0f, -3.0f);
@@ -105,7 +105,7 @@ int main()
 
     auto sphere_model2 = generate_segmented_model(lightedColouredVertexShader,
       scene::PrimitiveFactory::UVSphere, glm::vec3(1.0f),
-      glm::vec3(16, 16, 0), glm::vec4(0.753, 0.753, 0.753, 1.0f));
+      glm::vec3(16, 16, 0), glm::vec4(0.753f, 0.753f, 0.753f, 1.0f));
     sphere_model2->Position()->PropertyValue += glm::vec3(0.0f, 1.75f, -0.5f);
     sphere_model2->Scale() = glm::vec3(0.75f);
 
