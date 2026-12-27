@@ -9,15 +9,6 @@ namespace scene
 {
 	class EntityBase : public framework::TPropertyHostBase<EntityBase>
 	{
-	public:
-		using PropertyString = framework::TPropertyBase<std::string>;
-		using EventPropertyFloat = TEventReactivePropertyBase<float>;
-		using EventProperty2Vec = TEventReactivePropertyBase<glm::vec2>;
-		using EventProperty3Vec = TEventReactivePropertyBase<glm::vec3>;
-		using EventProperty4Vec = TEventReactivePropertyBase<glm::vec4>;
-		using EventPropertyInt = TEventReactivePropertyBase<int>;
-		using EventPropertyBool = TEventReactivePropertyBase<bool>;
-
 	protected:
 		EntityBase()
 		{
@@ -33,7 +24,7 @@ namespace scene
 		{
 			_properties = {
 				{"Id", std::make_shared<EventPropertyInt>(0)},
-				{"Name", std::make_shared<PropertyString>("N/A")},
+				{"Name", std::make_shared<framework::PropertyString>("N/A")},
 				{"Position", std::make_shared<EventProperty3Vec>(glm::vec3(0.0f, 0.0f, 0.0f))},
 				{"Orientation", std::make_shared<EventProperty3Vec>(glm::vec3(0.0f, 0.0f, 0.0f))},
 				{"Scale", std::make_shared<EventProperty3Vec>(glm::vec3(1.0f, 1.0f, 1.0f))}
@@ -52,7 +43,7 @@ namespace scene
 		}
 
 		auto Name() const {
-			return get_property<PropertyString>("Name");
+			return get_property<framework::PropertyString>("Name");
 		}
 
 		auto Position() const {

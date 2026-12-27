@@ -101,4 +101,11 @@ namespace scene
     std::shared_ptr<PropertyBehavior> _pDefaultPropertyBehavior;
     std::vector<std::shared_ptr<EventBehaviorBase>> _event_behaviors_;
   };
+
+  typedef TEventReactivePropertyBase<bool> EventPropertyBool;
+  typedef TEventReactivePropertyBase<int> EventPropertyInt;
+  typedef TEventReactivePropertyBase<float> EventPropertyFloat;
+  typedef TEventReactivePropertyBase<glm::vec2> EventProperty2Vec;
+  typedef TEventReactivePropertyBase<glm::vec3> EventProperty3Vec;
+  typedef TEventReactivePropertyBase<glm::vec4> EventProperty4Vec;
 }
