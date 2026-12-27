@@ -11,12 +11,12 @@ namespace scene
 	{
 	public:
 		using PropertyString = framework::TPropertyBase<std::string>;
-		using EntityPropertyFloat = TEventReactivePropertyBase<float>;
-		using EntityProperty2Vec = TEventReactivePropertyBase<glm::vec2>;
-		using EntityProperty3Vec = TEventReactivePropertyBase<glm::vec3>;
-		using EntityProperty4Vec = TEventReactivePropertyBase<glm::vec4>;
-		using EntityPropertyInt = TEventReactivePropertyBase<int>;
-		using EntityPropertyBool = TEventReactivePropertyBase<bool>;
+		using EventPropertyFloat = TEventReactivePropertyBase<float>;
+		using EventProperty2Vec = TEventReactivePropertyBase<glm::vec2>;
+		using EventProperty3Vec = TEventReactivePropertyBase<glm::vec3>;
+		using EventProperty4Vec = TEventReactivePropertyBase<glm::vec4>;
+		using EventPropertyInt = TEventReactivePropertyBase<int>;
+		using EventPropertyBool = TEventReactivePropertyBase<bool>;
 
 	protected:
 		EntityBase()
@@ -32,11 +32,11 @@ namespace scene
 		virtual void initialize_properties()
 		{
 			_properties = {
-				{"Id", std::make_shared<EntityPropertyInt>(0)},
+				{"Id", std::make_shared<EventPropertyInt>(0)},
 				{"Name", std::make_shared<PropertyString>("N/A")},
-				{"Position", std::make_shared<EntityProperty3Vec>(glm::vec3(0.0f, 0.0f, 0.0f))},
-				{"Orientation", std::make_shared<EntityProperty3Vec>(glm::vec3(0.0f, 0.0f, 0.0f))},
-				{"Scale", std::make_shared<EntityProperty3Vec>(glm::vec3(1.0f, 1.0f, 1.0f))}
+				{"Position", std::make_shared<EventProperty3Vec>(glm::vec3(0.0f, 0.0f, 0.0f))},
+				{"Orientation", std::make_shared<EventProperty3Vec>(glm::vec3(0.0f, 0.0f, 0.0f))},
+				{"Scale", std::make_shared<EventProperty3Vec>(glm::vec3(1.0f, 1.0f, 1.0f))}
 			};
 		}
 
@@ -44,11 +44,11 @@ namespace scene
 
 	public:
 		auto Id() const {
-			return get_property<EntityPropertyInt>("Id");
+			return get_property<EventPropertyInt>("Id");
 		}
 
 		auto Orientation() const {
-			return get_property<EntityProperty3Vec>("Orientation");
+			return get_property<EventProperty3Vec>("Orientation");
 		}
 
 		auto Name() const {
@@ -56,11 +56,11 @@ namespace scene
 		}
 
 		auto Position() const {
-			return get_property<EntityProperty3Vec>("Position");
+			return get_property<EventProperty3Vec>("Position");
 		}
 
 		auto Scale() const {
-			return get_property<EntityProperty3Vec>("Scale");
+			return get_property<EventProperty3Vec>("Scale");
 		}
 	};
 }
