@@ -1,7 +1,7 @@
 #pragma once
 #include <glm/detail/type_vec.hpp>
 #include <glm/detail/type_vec3.hpp>
-#include "TEventReactivePropertyBase.h"
+#include "../../../framework/TEventReactivePropertyBase.h"
 
 namespace scene
 {

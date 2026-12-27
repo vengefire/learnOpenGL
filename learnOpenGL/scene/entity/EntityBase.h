@@ -3,7 +3,7 @@
 #include <glm/glm.hpp>
 
 #include "../../framework/property/TPropertyHostBase.h"
-#include "../entity/property/TEventReactivePropertyBase.h"
+#include "../../framework/TEventReactivePropertyBase.h"
 
 namespace scene
 {
