@@ -102,10 +102,10 @@ namespace scene
     std::vector<std::shared_ptr<EventBehaviorBase>> _event_behaviors_;
   };
 
-  typedef TEventReactivePropertyBase<bool> EventPropertyBool;
-  typedef TEventReactivePropertyBase<int> EventPropertyInt;
-  typedef TEventReactivePropertyBase<float> EventPropertyFloat;
-  typedef TEventReactivePropertyBase<glm::vec2> EventProperty2Vec;
-  typedef TEventReactivePropertyBase<glm::vec3> EventProperty3Vec;
-  typedef TEventReactivePropertyBase<glm::vec4> EventProperty4Vec;
+  using EventPropertyBool = TEventReactivePropertyBase<bool>;
+  using EventPropertyInt = TEventReactivePropertyBase<int>;
+  using EventPropertyFloat = TEventReactivePropertyBase<float>;
+  using EventProperty2Vec = TEventReactivePropertyBase<glm::vec2>;
+  using EventProperty3Vec = TEventReactivePropertyBase<glm::vec3>;
+  using EventProperty4Vec = TEventReactivePropertyBase<glm::vec4>;
 }

@@ -161,5 +161,5 @@ namespace framework
 		__declspec(property(get = get_property_value, put = set_property_value)) TProperty& PropertyValue;
 	};
 
-	typedef TPropertyBase<std::string> PropertyString;
+	using PropertyString = TPropertyBase<std::string>;
 }
