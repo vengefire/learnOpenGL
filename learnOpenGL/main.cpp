@@ -133,7 +133,7 @@ int main()
         shader->set_float("diffuseLightStrength", 0.25f);
         shader->set_float("specularStrength", 0.7f);
         shader->set_int("specularFocus", 32);
-        camera->LookAt(solidColoredLight->Position()->PropertyValue);
+        // camera->LookAt(solidColoredLight->Position()->PropertyValue);
       };
 
     cube_model->Orientation()->AddEventBehavior(
@@ -144,8 +144,7 @@ int main()
     pCore->enable_depth_testing();
     //pCore->toggleWireFrameMode();
 
-    auto camera_focal_point = sphere_model2->Position()->PropertyValue;
-    camera->LookAt(camera_focal_point);
+    camera->LookAt(sphere_model2->Position()->PropertyValue);
 
     pCore->run(camera);
 
