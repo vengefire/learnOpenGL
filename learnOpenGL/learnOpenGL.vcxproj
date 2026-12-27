@@ -137,6 +137,7 @@
     <ClCompile Include="openGL\shaders\Shader.cpp" />
     <ClCompile Include="openGL\shaders\ShaderProgram.cpp" />
     <ClCompile Include="openGL\textures\TextureBase.cpp" />
+    <ClCompile Include="scene\entity\property\collections\ObjectProperties.h" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\dep\stb\stb_image.h" />
@@ -183,6 +184,7 @@
     <ClInclude Include="openGL\lighting\SolidColoredLight.h" />
     <ClInclude Include="scene\camera\base\CameraBase.h" />
     <ClInclude Include="scene\entity\EntityBase.h" />
+    <ClInclude Include="scene\entity\property\collections\TransformProperties.h" />
     <ClInclude Include="scene\entity\property\PropertyColor.h" />
     <ClInclude Include="scene\entity\property\PropertyDimensions.h" />
     <ClInclude Include="scene\entity\property\PropertyId.h" />
@@ -199,7 +201,6 @@
     <ClInclude Include="openGL\primitives\UVSpherePrimitive.h" />
     <ClInclude Include="openGL\mesh\base\VertexBase.h" />
     <ClInclude Include="framework\behavior\event\property\TEventPropertyBehavior.h" />
-    <ClInclude Include="scene\entity\Transform.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="res\shaders\colored_normals_shader.vs">

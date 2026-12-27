@@ -42,6 +42,9 @@
     <ClCompile Include="openGL\lighting\base\LightModelBase.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="scene\entity\property\collections\ObjectProperties.h">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="config.h">
@@ -221,10 +224,10 @@
     <ClInclude Include="scene\entity\EntityBase.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="scene\entity\Transform.h">
+    <ClInclude Include="framework\TEventReactivePropertyBase.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="framework\TEventReactivePropertyBase.h">
+    <ClInclude Include="scene\entity\property\collections\TransformProperties.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
